@@ -31,14 +31,14 @@
   var realTitle = d.title, icon = d.querySelector('link[rel=icon]'), realIcon = icon ? icon.href : '';
   var CLOUD = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a5 5 0 0 0 0-10 7 7 0 0 0-13.4-1.5A5.5 5.5 0 0 0 9 24z' fill='%2390A4B8'/%3E%3C/svg%3E";
   function setQuiet(on) {
-    body.classList.toggle('quiet', on);
+    body.classList.toggle('is-quiet', on);
     d.querySelectorAll('[data-quiet]').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); });
     d.title = on ? 'Weather forecast' : realTitle; if (icon) icon.href = on ? CLOUD : realIcon;
     try { on ? sessionStorage.setItem('gbq', '1') : sessionStorage.removeItem('gbq'); } catch (_) {}
   }
-  d.querySelectorAll('[data-quiet]').forEach(function (b) { b.addEventListener('click', function () { setQuiet(!body.classList.contains('quiet')); }); });
+  d.querySelectorAll('[data-quiet]').forEach(function (b) { b.addEventListener('click', function () { setQuiet(!body.classList.contains('is-quiet')); }); });
   try { if (sessionStorage.getItem('gbq')) setQuiet(true); } catch (_) {}
-  addEventListener('blur', function () { if (body.classList.contains('quiet')) body.classList.add('away'); });
+  addEventListener('blur', function () { if (body.classList.contains('is-quiet')) body.classList.add('away'); });
   addEventListener('focus', function () { body.classList.remove('away'); });
 
   /* ---------- Header turns solid after the first screen ---------- */
@@ -92,17 +92,17 @@
   function Scene(sec) {
     var near = sec.getAttribute('data-scene') === 'near';
     var cv = sec.querySelector('canvas'), cx = cv.getContext('2d'), lamp = sec.querySelector('.lamp');
-    var W = 0, H = 0, dpr = 1, phone = false, hz = 0, lx = 0, ly = 0, vx = 0, tvx = 0, ridge = [], ripples = [], dashes = [];
+    var home = 0, W = 0, H = 0, dpr = 1, phone = false, hz = 0, lx = 0, ly = 0, vx = 0, tvx = 0, ridge = [], ripples = [], dashes = [];
     var start = performance.now(), visible = false, hot = false, moved = false, raf = 0, lastDraw = 0;
     var R = rnd(near ? 777 : 4242);
     function layout() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight; phone = innerWidth <= 820;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      hz = H * (near ? (phone ? 0.42 : 0.40) : (phone ? 0.50 : 0.57));
+      hz = H * (near ? (phone ? 0.36 : 0.34) : (phone ? 0.50 : 0.57));
       lx = W * (near ? (phone ? 0.62 : 0.72) : (phone ? 0.78 : 0.70));
       ly = hz - (near ? 3 : 2);
-      if (!moved) { tvx = W * (phone ? (near ? 0.5 : 0.56) : (near ? 0.74 : 0.74)); vx = tvx; }
+      home = W * (phone ? (near ? 0.5 : 0.56) : 0.74); if (!moved) { tvx = home; vx = tvx; }
       // two ridges: far range (paler, smoother) and the near shore (darker, rougher)
       var r2 = rnd(near ? 91 : 17); ridge = [[], []];
       var amps = [H * (near ? 0.15 : 0.17), H * (near ? 0.075 : 0.085)];
@@ -132,6 +132,7 @@
       var fade = RM ? 1 : Math.min(1, Math.max(0, (t - 0.25) / 1.6));
       var reveal = RM ? 1 : Math.min(1, Math.max(0, (t - 1.2) / 1.5));
       reveal = 1 - Math.pow(1 - reveal, 3);
+      if (!RM && !moved && t > 1.4 && t < 5.2) { tvx = home + Math.sin((t - 1.4) / 3.8 * Math.PI * 2) * W * (phone ? 0.28 : 0.2); }
       vx += (tvx - vx) * (RM ? 1 : 0.07);
       var c = cx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
       // sky
@@ -140,7 +141,7 @@
       else { g.addColorStop(0, '#0B0713'); g.addColorStop(0.65, '#1C1330'); g.addColorStop(1, '#32223F'); }
       c.fillStyle = g; c.fillRect(0, 0, W, hz + 1);
       // haze around the light in the sky
-      var glowR = (near ? (phone ? 300 : 560) : (phone ? 150 : 260)) * (hot ? 1.15 : 1);
+      var glowR = (near ? (phone ? 340 : 700) : (phone ? 150 : 260)) * (hot ? 1.15 : 1);
       var hg = c.createRadialGradient(lx, ly, 0, lx, ly, glowR);
       hg.addColorStop(0, rgba(ORANGE, (near ? 0.42 : 0.30) * fade)); hg.addColorStop(1, rgba(ORANGE, 0));
       c.fillStyle = hg; c.fillRect(0, 0, W, hz);
@@ -192,12 +193,24 @@
         var tw = RM ? 0.8 : 0.5 + 0.5 * Math.sin(t * ds.sp + ds.p);
         var a = (0.95 - ds.s * 0.45) * (0.3 + 0.7 * tw) * fade * (1 - Math.abs(ds.u) * 0.55);
         var len = (2 + ds.s * (near ? 54 : 30)) * ds.l;
-        c.strokeStyle = rgba(mix(LEMON, ORANGE, Math.min(1, ds.s * 1.25)), a);
-        c.lineWidth = Math.max(0.8, ds.s * (near ? 3.2 : 2.4));
+        var col = mix(LEMON, ORANGE, Math.min(1, ds.s * 1.25)), lw = Math.max(0.8, ds.s * (near ? 3.2 : 2.4));
+        c.strokeStyle = rgba(col, a * 0.22); c.lineWidth = lw * 3.2;
+        c.beginPath(); c.moveTo(px - len * 0.6, yy); c.lineTo(px + len * 0.6, yy); c.stroke();
+        c.strokeStyle = rgba(col, a); c.lineWidth = lw;
         c.beginPath(); c.moveTo(px - len / 2, yy); c.lineTo(px + len / 2, yy); c.stroke();
       }
+      // a soft vertical smear of light just under the source
+      var smH = (H - hz) * (near ? 0.5 : 0.38) * reveal, sm = c.createLinearGradient(0, hz, 0, hz + smH);
+      sm.addColorStop(0, rgba(LEMON, (near ? 0.3 : 0.2) * fade)); sm.addColorStop(1, rgba(ORANGE, 0));
+      c.save(); c.translate(lx, hz); c.transform(1, 0, (vx - lx) / (H - hz), 1, 0, 0); c.translate(-lx, -hz);
+      c.fillStyle = sm; var smW = near ? 30 : 10; if ('filter' in c) c.filter = 'blur(' + (near ? 9 : 5) + 'px)'; else c.globalAlpha = 0.5;
+      c.fillRect(lx - smW / 2, hz, smW, smH); c.restore(); if ('filter' in c) c.filter = 'none';
+      // where the path reaches you: a faint warm pool
+      var pool = c.createRadialGradient(vx, H, 0, vx, H, spread * 0.9);
+      pool.addColorStop(0, rgba(ORANGE, 0.16 * reveal * fade)); pool.addColorStop(1, rgba(ORANGE, 0));
+      c.fillStyle = pool; c.fillRect(vx - spread, H - spread, spread * 2, spread);
       // the light itself
-      var core = (near ? (phone ? 7 : 10) : (phone ? 3 : 3.6)) * (hot ? 1.25 : 1);
+      var core = (near ? (phone ? 9 : 15) : (phone ? 3 : 3.6)) * (hot ? 1.25 : 1);
       var lg = c.createRadialGradient(lx, ly, 0, lx, ly, core * 9);
       lg.addColorStop(0, rgba(LEMON, fade)); lg.addColorStop(0.12, rgba(LEMON, 0.95 * fade));
       lg.addColorStop(0.35, rgba(ORANGE, 0.45 * fade)); lg.addColorStop(1, rgba(ORANGE, 0));
@@ -212,11 +225,11 @@
       raf = 0;
       if (!visible || d.hidden) return;
       draw(now);
-      var settling = Math.abs(tvx - vx) > 0.5;
+      var settling = Math.abs(tvx - vx) > 0.5 || (!moved && (now - start) < 5600);
       if (!RM || settling) raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && visible && !d.hidden) raf = requestAnimationFrame(loop); }
-    function aim(clientX) { var r = cv.getBoundingClientRect(); tvx = Math.max(0, Math.min(W, clientX - r.left)); moved = true; kick(); }
+    function aim(clientX) { var r = cv.getBoundingClientRect(); var px = (clientX - r.left) / W; tvx = lx + (px * W - lx) * 1.35; moved = true; kick(); }
     sec.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aim(e.clientX); });
     sec.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,input,label')) aim(e.clientX); });
     sec.addEventListener('touchmove', function (e) { if (e.touches[0]) aim(e.touches[0].clientX); }, { passive: true });
