@@ -54,17 +54,6 @@
     var qio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) qv.add(e.target); else qv.delete(e.target); }); root.classList.toggle('bar-thaw',qv.size>0); },{threshold:0.02});
     quietZones.forEach(function(z){ qio.observe(z); }); }
 
-  /* season rail: the page goes from winter to spring as you read */
-  var rail=d.querySelector('.rail');
-  if(rail){ var secs=[].slice.call(d.querySelectorAll('[data-season]')), ss=rail.querySelectorAll('.rail-s'), hero=d.querySelector('.hero');
-    var LIGHT=['surf','who','qs'];
-    var rs=function(){ var max=d.documentElement.scrollHeight-innerHeight, pr=max>0?scrollY/max:0; rail.style.setProperty('--rp',(pr*100).toFixed(1)+'%');
-      rail.classList.toggle('show', hero ? hero.getBoundingClientRect().bottom<innerHeight*0.5 : true);
-      var cur=0, light=false, mid=innerHeight/2;
-      secs.forEach(function(sct){ var r=sct.getBoundingClientRect(); if(r.top<mid){ cur=+sct.dataset.season; light=LIGHT.some(function(c){return sct.classList.contains(c);}) && r.bottom>mid; } });
-      [].forEach.call(ss,function(e,i){ e.classList.toggle('on',i===cur); }); rail.classList.toggle('light',light); };
-    rs(); addEventListener('scroll',function(){ requestAnimationFrame(rs); },{passive:true}); addEventListener('resize',rs); }
-
   /* reveal: frost clearing */
   var rv=[].slice.call(d.querySelectorAll('.rv'));
   if('IntersectionObserver' in window && !RM.matches){
@@ -85,16 +74,21 @@
   if(fc && !RM.matches){
     var fx=fc.getContext('2d'), fl=[], vis=true, dpr=Math.min(2,devicePixelRatio||1), W=0, H=0, last=0;
     function fsz(){ W=fc.clientWidth; H=fc.clientHeight; fc.width=W*dpr; fc.height=H*dpr; fx.setTransform(dpr,0,0,dpr,0,0);
-      var n=Math.round(Math.min(70,W*H/22000)); fl=[]; for(var i=0;i<n;i++) fl.push(mk(true)); }
+      var n=Math.round(Math.min(80,W*H/18000)); fl=[]; for(var i=0;i<n;i++) fl.push(mk(true)); }
     function mk(any){ return {x:Math.random()*W,y:any?Math.random()*H:-10,r:.6+Math.random()*1.9,s:8+Math.random()*18,w:Math.random()*6.28,a:.25+Math.random()*.5}; }
-    function tick(t){ if(!vis){ last=0; return; } var dt=last?Math.min(.05,(t-last)/1000):0; last=t;
+    var season=1, wy=d.getElementById('way');
+    function seasonCalc(){ var end=wy?(wy.getBoundingClientRect().top+scrollY+wy.offsetHeight*0.5):d.documentElement.scrollHeight;
+      season=Math.max(0,1-scrollY/Math.max(1,end-innerHeight*0.5)); }
+    seasonCalc(); addEventListener('scroll',seasonCalc,{passive:true});
+    function tick(t){ var dt=last?Math.min(.05,(t-last)/1000):0; last=t;
       fx.clearRect(0,0,W,H);
-      for(var i=0;i<fl.length;i++){ var f=fl[i]; f.y+=f.s*dt; f.w+=dt*.6; f.x+=Math.sin(f.w)*f.s*.25*dt;
+      if(season<=0.01){ last=0; requestAnimationFrame(tick); return; }
+      var live=Math.round(fl.length*season);
+      for(var i=0;i<live;i++){ var f=fl[i]; f.y+=f.s*dt; f.w+=dt*.6; f.x+=Math.sin(f.w)*f.s*.25*dt;
         if(f.y>H+10){ fl[i]=mk(false); continue; }
-        fx.globalAlpha=f.a; fx.beginPath(); fx.arc(f.x,f.y,f.r,0,6.283); fx.fillStyle='#FBF8FF'; fx.fill(); }
+        fx.globalAlpha=f.a; fx.beginPath(); fx.arc(f.x,f.y,f.r,0,6.283); fx.fillStyle='#E9E3F4'; fx.fill(); }
       requestAnimationFrame(tick); }
     fsz(); addEventListener('resize',fsz);
-    new IntersectionObserver(function(es){ var was=vis; vis=es[0].isIntersecting; if(vis&&!was) requestAnimationFrame(tick); }).observe(fc);
     requestAnimationFrame(tick);
   }
 
@@ -154,18 +148,24 @@
       if(holding || finishing || autoRun){ raf=requestAnimationFrame(loop); } else { raf=0; lastT=0; } }
     function kick(){ if(!raf){ lastT=0; raf=requestAnimationFrame(loop); } }
     function start(x,y){ if(finished) return; holding=true; tw.classList.add('holding'); if(x!=null){ px=x; py=y; } kick(); }
-    function stop(){ if(!holding) return; holding=false; tw.classList.remove('holding','inhale','exhale'); phase='';
+    function stop(swipe){ if(!holding) return; holding=false; tw.classList.remove('holding','inhale','exhale'); phase='';
+      if(swipe===true && warmed<0.35){ cue.textContent='Hold here'; st.textContent=''; return; }
       if(!finished){ if(warmed<1.2){ addHeat(px,py,.9,4.5); kick(); cue.textContent='Keep holding'; st.textContent='Keep your thumb there. It takes one slow breath.'; }
         else { cue.textContent='Hold again'; st.textContent='That\u2019s okay. The warmth stays. Hold again whenever you like.'; } } }
     function finish(){ finished=true; holding=false; autoRun=false; finishing=0.0001; phase='';
       tw.classList.remove('holding','inhale','exhale'); tw.classList.add('bloom'); prog.style.strokeDasharray='100 100';
-      st.textContent= innerWidth<=900 ? 'The snow has given way. Your next step is just below.' : 'The snow has given way.'; sec.classList.add('done'); kick();
+      st.textContent= innerWidth<=900 ? '' : 'The snow has given way.'; sec.classList.add('done'); kick();
       setTimeout(function(){ done.classList.remove('pending'); done.removeAttribute('aria-hidden'); done.classList.add('in'); done.focus({preventScroll:true});
         }, RM.matches?50:1600); }
     function local(e){ var r=tw.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]; }
     hold.addEventListener('pointerdown',function(e){ if(e.button>0) return; var p=local(e); try{hold.setPointerCapture(e.pointerId);}catch(_){} start(p[0],p[1]); });
     hold.addEventListener('pointermove',function(e){ if(!holding) return; var p=local(e); px=px*.7+p[0]*.3; py=py*.7+p[1]*.3; });
-    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){ hold.addEventListener(n,stop); });
+    hold.addEventListener('pointerup',stop); hold.addEventListener('lostpointercapture',stop);
+    hold.addEventListener('pointercancel',function(){ stop(true); });
+    // touch: let a quick swipe scroll the page; after 200 ms of a still press, keep the hold even if the thumb drifts
+    var tStart=0;
+    hold.addEventListener('touchstart',function(){ tStart=Date.now(); },{passive:true});
+    hold.addEventListener('touchmove',function(e){ if(holding && Date.now()-tStart>200) e.preventDefault(); },{passive:false});
     hold.addEventListener('contextmenu',function(e){ e.preventDefault(); });
     hold.addEventListener('keydown',function(e){ if((e.key===' '||e.key==='Enter')){ e.preventDefault(); if(!e.repeat) start(N/2,N*.5); } });
     hold.addEventListener('keyup',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); stop(); } });
