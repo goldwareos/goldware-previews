@@ -73,3 +73,16 @@ html{scroll-padding-top:83px}.shore{scroll-margin-top:0}
 .permission{flex-wrap:wrap}.permission .field-error{flex:0 0 100%;margin-top:4px}
 .form-result h2{font-size:clamp(46px,4.4vw,64px);line-height:.95;letter-spacing:-.065em;margin-bottom:26px}
 @media(max-width:760px){.form-result h2{font-size:44px}}
+
+/* Final pass (review5 + pixel contrast) */
+.hero-view:before{pointer-events:none}
+.permission label{flex:1 1 0;min-width:0}
+.back-link{display:inline-flex;align-items:center;min-height:44px}
+.hero h1 .hope{text-shadow:0 2px 22px rgba(36,25,54,.55),0 1px 2px rgba(36,25,54,.5)}
+#shore-heading:focus{outline:none}
+@media(min-width:761px){.support-side{position:sticky;top:83px;align-self:start}}
+@media(max-width:760px){.shore-visual,.quiet .shore-visual{height:112px;min-height:112px}
+.shore-visual h2{font-size:38px;top:16px}
+.shore-visual:after{background:linear-gradient(90deg,rgba(36,25,54,.82),rgba(36,25,54,.35))}
+.hero-view:before{background:linear-gradient(180deg,rgba(36,25,54,.13),transparent 35%,rgba(36,25,54,.85))}
+.view-caption{text-shadow:0 1px 8px rgba(36,25,54,.8)}}
