@@ -1,0 +1,135 @@
+/* One-B site.js: safety layer + "Borrow our words" + reach-out form. Nothing typed is stored or sent. */
+(function(){
+  var d=document, root=d.documentElement, body=d.body;
+  root.classList.remove('no-js');
+  var EXIT='https://www.weather.gov/';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Leave now: instant veil, wipe, replace this page in history, go to a neutral site */
+  var veil=d.createElement('div'); veil.id='gb-veil'; body.appendChild(veil);
+  function wipe(){ d.querySelectorAll('form').forEach(function(f){ try{f.reset();}catch(_){} }); }
+  function leave(e){ if(e) e.preventDefault(); veil.classList.add('on'); d.title='Weather'; wipe();
+    try{ sessionStorage.clear(); }catch(_){}
+    location.replace(EXIT); }
+  window.gbLeave=leave;
+  d.querySelectorAll('[data-leave]').forEach(function(b){ b.addEventListener('click',leave); });
+  var presses=[];
+  function dots(n){ d.querySelectorAll('.hbtn-leave .dots').forEach(function(g){ [].forEach.call(g.children,function(i,k){ i.classList.toggle('on',k<n); }); }); }
+  d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return; var t=Date.now();
+    presses=presses.filter(function(x){return t-x<5000}); presses.push(t); dots(presses.length);
+    if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<5000}); dots(presses.length); },5100); });
+  addEventListener('pagehide',wipe);
+
+  /* Quiet mode: neutral title + icon, prints hidden, blur when you look away */
+  var realTitle=d.title, icon=d.querySelector('link[rel=icon]'), realIcon=icon?icon.href:'';
+  var CLOUD="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a5 5 0 0 0 0-10 7 7 0 0 0-13.4-1.5A5.5 5.5 0 0 0 9 24z' fill='%2390A4B8'/%3E%3C/svg%3E";
+  function setQuiet(on){ body.classList.toggle('quiet',on);
+    d.querySelectorAll('[data-quiet]').forEach(function(b){ b.setAttribute('aria-pressed',String(on)); });
+    d.title= on ? 'Weather forecast' : realTitle; if(icon) icon.href= on ? CLOUD : realIcon;
+    try{ on ? sessionStorage.setItem('gbq','1') : sessionStorage.removeItem('gbq'); }catch(_){} }
+  d.querySelectorAll('[data-quiet]').forEach(function(b){ b.addEventListener('click',function(){ setQuiet(!body.classList.contains('quiet')); }); });
+  try{ if(sessionStorage.getItem('gbq')) setQuiet(true); }catch(_){}
+  addEventListener('blur',function(){ body.classList.add('away'); });
+  addEventListener('focus',function(){ body.classList.remove('away'); });
+  d.addEventListener('visibilitychange',function(){ body.classList.toggle('away',d.hidden); });
+
+  /* Honest after-hours note (Pacific time; ?night=1 / ?night=0 to preview) */
+  var q=new URLSearchParams(location.search), night=q.get('night');
+  var pt=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})), h=pt.getHours(), wd=pt.getDay();
+  if(night==='1' || (night!=='0' && (h<8 || h>=17 || wd===0 || wd===6))) body.classList.add('night');
+
+  /* Phone contents menu */
+  var mb=d.querySelector('.menu-btn'), mp=d.getElementById('mpanel');
+  function menu(open){ if(!mb) return; mp.classList.toggle('open',open); mb.setAttribute('aria-expanded',String(open));
+    var hd=d.querySelector('.hdr'); if(hd) root.style.setProperty('--mp-top',hd.getBoundingClientRect().bottom+'px'); }
+  if(mb){ mb.addEventListener('click',function(){ menu(mb.getAttribute('aria-expanded')!=='true'); });
+    mp.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu(false); }); });
+    d.addEventListener('keydown',function(e){ if(e.key==='Escape' && mb.getAttribute('aria-expanded')==='true'){ menu(false); mb.focus(); } }); }
+
+  /* Reveal on scroll */
+  var rv=[].slice.call(d.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ if(el.getBoundingClientRect().top<innerHeight) el.classList.add('in'); else io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+
+  /* ---------- Borrow our words ---------- */
+  var W={
+    who:{label:'About whom?',opts:[['self','my own abortion'],['partner','my partner\u2019s abortion'],['love','someone I love']]},
+    when:{label:'When?',opts:[['recent','this year'],['years','some years ago'],['long','a long time ago'],['skip','I\u2019d rather not say']]},
+    want:{label:'What would help?',opts:[['talk','to talk with someone'],['group','to hear about a group'],['read','to just read for now']]},
+    way:{label:'How should we reach you?',opts:[['Call','a call'],['Text','a text'],['Email','an email']]}
+  };
+  var ORDER=['who','when','want','way'];
+  function txt(k,v){ var o=W[k].opts.filter(function(x){return x[0]===v})[0]; return o?o[1]:''; }
+  window.gbWords={W:W,ORDER:ORDER,txt:txt};
+
+  var bw=d.getElementById('borrow-ui');
+  if(bw){
+    var state={}, step=0;
+    try{ var saved=JSON.parse(sessionStorage.getItem('gbw')||'null'); if(saved) state=saved; }catch(_){}
+    var sent=d.getElementById('sentence'), tray=d.getElementById('tray'), leg=d.getElementById('tray-leg'), opts=d.getElementById('opts');
+    var back=d.getElementById('tray-back'), res=d.getElementById('result'), resGo=d.getElementById('res-go'), resRead=d.getElementById('res-read');
+    var slots={}; sent.querySelectorAll('.slot').forEach(function(s){ slots[s.dataset.k]=s;
+      s.addEventListener('click',function(){ step=ORDER.indexOf(s.dataset.k); render(); opts.querySelector('.opt').focus(); }); });
+    function firstEmpty(){ for(var i=0;i<ORDER.length;i++) if(!state[ORDER[i]]) return i; return -1; }
+    function render(changed){
+      ORDER.forEach(function(k,i){ var s=slots[k], v=state[k];
+        s.textContent= v ? txt(k,v) : '\u2002\u2002\u2002\u2002';
+        s.classList.toggle('empty',!v);
+        s.setAttribute('aria-label',W[k].label+' '+(v?txt(k,v):'not chosen yet')+'. Change');
+        if(i===step) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
+        if(changed===k && !reduce){ s.classList.remove('ink-in'); void s.offsetWidth; s.classList.add('ink-in'); } });
+      var k=ORDER[step];
+      leg.textContent=(step+1)+' of 4 \u00b7 '+W[k].label;
+      opts.innerHTML='';
+      W[k].opts.forEach(function(o){ var b=d.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('role','radio');
+        b.setAttribute('aria-checked',String(state[k]===o[0])); b.textContent=o[1]; b.dataset.v=o[0];
+        b.addEventListener('click',function(){ choose(k,o[0]); }); opts.appendChild(b); });
+      back.hidden= step===0;
+      var done=firstEmpty()===-1;
+      sent.classList.toggle('done',done);
+      res.hidden=!done;
+      if(done){ var readOnly=state.want==='read';
+        resGo.hidden=readOnly; resRead.hidden=!readOnly; }
+      d.querySelectorAll('[data-for]').forEach(function(n){ n.hidden = n.dataset.for!==state.who; });
+      try{ if(Object.keys(state).length) sessionStorage.setItem('gbw',JSON.stringify(state)); else sessionStorage.removeItem('gbw'); }catch(_){}
+    }
+    function choose(k,v){ state[k]=v; var nx=firstEmpty();
+      var wasDone=(nx===-1);
+      if(!wasDone) step=nx; render(k);
+      if(!wasDone){ var f=opts.querySelector('.opt'); if(f) f.focus({preventScroll:true}); }
+      else { var t=state.want==='read'?resRead.querySelector('a'):resGo.querySelector('a'); setTimeout(function(){ t.focus({preventScroll:true}); },reduce?0:350); } }
+    opts.addEventListener('keydown',function(e){ var bs=[].slice.call(opts.querySelectorAll('.opt')), i=bs.indexOf(d.activeElement);
+      if(i<0) return; if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); bs[(i+1)%bs.length].focus(); }
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); bs[(i-1+bs.length)%bs.length].focus(); } });
+    back.addEventListener('click',function(){ if(step>0){ step--; render(); opts.querySelector('.opt').focus(); } });
+    d.querySelectorAll('[data-restart]').forEach(function(b){ b.addEventListener('click',function(){ state={}; step=0; render(); slots.who.focus(); }); });
+    var fe=firstEmpty(); step= fe===-1 ? 3 : fe; render();
+  }
+
+  /* ---------- Reach-out page: show the borrowed sentence, carry the way, live first-message preview ---------- */
+  var epi=d.getElementById('epi');
+  var st=null; try{ st=JSON.parse(sessionStorage.getItem('gbw')||'null'); }catch(_){}
+  if(epi && st && ORDER.every(function(k){return st[k];})){
+    var e=function(k){ return '<em>'+txt(k,st[k])+'</em>'; };
+    epi.innerHTML='I\u2019m reaching out about '+e('who')+'. It was '+e('when')+'. Right now I\u2019d like '+e('want')+'. The easiest way to reach me is '+e('way')+'<span class="end">,</span><span class="after">and the rest can wait.</span>';
+    d.getElementById('epi-cap-default').hidden=true; d.getElementById('epi-cap-yours').hidden=false;
+  }
+  var f=d.querySelector('form[data-preview]');
+  if(f){
+    if(st && st.way){ var r=f.querySelector('input[name=way][value='+st.way+']'); if(r) r.checked=true; }
+    var inp=f.querySelector('[name=reach]'), lab=f.querySelector('[data-reach-label]');
+    var mq=d.getElementById('fm-q'), mf=d.getElementById('fm-from'), mc=d.getElementById('fm-cap');
+    function sync(){ var w=(f.querySelector('input[name=way]:checked')||{}).value||'Text', em=w==='Email';
+      lab.firstChild.nodeValue= em?'Your email ':'Your phone number '; inp.type=em?'email':'tel'; inp.autocomplete=em?'email':'tel';
+      var n=f.fname.value.trim(), hi='Hi'+(n?' '+n:'')+', ', plain=f.plain.checked, novm=f.novm.checked, m;
+      if(w==='Text'){ m=plain?hi+'replying to your message. Is now a good time?':hi+'this is the Grace Beyond team, replying to your request.'; mf.textContent='A text from a local 208 number'; mc.textContent=''; }
+      else if(w==='Call'){ m=novm?'(No voicemail. We\u2019ll try again at a time you chose.)':(plain?'Hi, returning your call. No need to call back if now isn\u2019t good.':'Hi, it\u2019s the Grace Beyond team returning your request.'); mf.textContent=novm?'A call from a local 208 number':'If we miss you, a voicemail that says'; mc.textContent=''; }
+      else { m=plain?hi+'thanks for your message. When is a good time to talk?':hi+'this is the Grace Beyond team, replying to your request.'; mf.textContent='An email with the subject \u201c'+(plain?'Following up':'Grace Beyond')+'\u201d'; mc.textContent=''; }
+      mq.textContent=m;
+      if(!plain) mc.textContent='Tick \u201cKeep it plain\u201d to leave our name out.'; }
+    f.addEventListener('change',sync); f.addEventListener('input',sync); f.addEventListener('reset',function(){ setTimeout(sync,0); }); sync();
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); if(!f.reportValidity()) return; var ok=d.getElementById('form-ok'); ok.classList.add('show'); ok.focus(); });
+  }
+})();
