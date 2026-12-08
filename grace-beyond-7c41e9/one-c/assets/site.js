@@ -44,6 +44,13 @@
       var any=false; seen.forEach(function(v){ if(v) any=true; }); root.classList.toggle('bar-wait',any); });
     has.forEach(function(h){ hio.observe(h); }); }
 
+  /* ---------- phone bar: only after the reader reaches #help, not near the FAQ / reach band ---------- */
+  var helpEl=d.getElementById('help'), qEl=d.getElementById('questions');
+  if(helpEl && qEl){ var barTick=function(){ var ht=helpEl.getBoundingClientRect().top, qt=qEl.getBoundingClientRect().top;
+      root.classList.toggle('bar-ok', ht<innerHeight*0.6 && qt>innerHeight*0.9); };
+    addEventListener('scroll',barTick,{passive:true}); barTick(); }
+  else root.classList.add('bar-ok');
+
   /* ---------- reveal ---------- */
   var rv=[].slice.call(d.querySelectorAll('.rv'));
   if('IntersectionObserver' in window && !RM){
@@ -107,7 +114,7 @@
           octx.save(); blob(octx,R,t); octx.lineWidth=4; octx.strokeStyle='#FBF6DD'; octx.shadowColor='rgba(20,10,30,.55)'; octx.shadowBlur=9; octx.shadowOffsetY=3; octx.stroke(); octx.restore(); }
         if(ex>0){ // keep the copy column in winter
           octx.globalCompositeOperation='destination-out'; var g;
-          if(geo.vert){ g=octx.createLinearGradient(0,geo.cr-10,0,geo.cr+110); } else { g=octx.createLinearGradient(geo.cr-60,0,geo.cr+380,0); g.addColorStop(.5,"rgba(0,0,0,"+(ex*.55)+")"); }
+          if(geo.vert){ g=octx.createLinearGradient(0,geo.cr-10,0,geo.cr+110); } else { g=octx.createLinearGradient(geo.cr-30,0,geo.cr+40,0); }
           g.addColorStop(0,'rgba(0,0,0,'+ex+')'); g.addColorStop(1,'rgba(0,0,0,0)'); octx.fillStyle=g; octx.fillRect(0,0,geo.W,geo.H); }
         ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(off,0,0); ctx.setTransform(dpr,0,0,dpr,0,0);
       }
@@ -154,7 +161,7 @@
     }
     function reset(){ done=false; p=0; ex=1; auto=false; holding=false; breathT=0; phase='';
       hero.classList.remove('done','lit','thawing','turning'); btn.classList.remove('on'); btn.setAttribute('aria-pressed','false');
-      first.hidden=true; first.removeAttribute('data-show'); hint.textContent='Press and hold'; setRing(); kick(); btn.focus({preventScroll:true}); }
+      first.hidden=true; first.removeAttribute('data-show'); hint.textContent='Press and hold \u00b7 breathe'; setRing(); kick(); btn.focus({preventScroll:true}); }
     var kbd=false, recent=0;
     btn.addEventListener('pointerdown',function(e){ if(e.button>0) return; recent=Date.now(); kbd=false; try{btn.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); start(); });
     btn.addEventListener('pointerup',function(){ recent=Date.now(); release(); });
