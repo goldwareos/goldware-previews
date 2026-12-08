@@ -61,20 +61,24 @@ Why this metaphor:
 - Night #1E1530 (Purple Haze darkened) for the canvas, header and footer; Purple Haze #49326B as a full section colour
   (the thaw, the reach-out hero).
 - Lemon Meringue #F6EEC3 at FULL strength for the "It surfaces" band; it is the light.
-- Spanish Orange #DA6220 only for actions (buttons with night ink for AA contrast, 5.1:1) and the lily's stamens.
+- Spanish Orange #DA6220 only for actions (buttons with night ink, 4.8:1 AA) and the lily's stamens.
 - Lavender #E1DCEB for the "Who it's for" band and the reach-out form ground; it is the snow.
 - Polished Pine #6BA292, deepened to #17302A, carries the men's chapter.
 - Section rhythm: painted hero -> lemon -> purple -> lavender -> deep pine (photo) -> night -> pale lemon -> painted -> night.
 
-**Imagery:** 8 bespoke paintings generated in one style (gouache + dry brush, national-park-poster meets botanical plate,
-the kit palette, paper grain). Hero dusk over the lake with glacier lilies in the snow (wide + tall crops); the lily in a
-melt-hole and the same frame under snow (for the interaction); a winter-to-spring panorama (How it works); a fence with
-work gloves and a thermos (dads); a table by a window with two cups and a lily (come in / reach out). No people, no faces.
+**Imagery (v2, after critique 1):** 8 bespoke prints in ONE style: a hand-carved reduction linocut look (four flat inks
+from her kit: aubergine, lavender-grey, lemon, burnt orange, plus sage for leaves; visible gouge marks, slight
+mis-registration). Round 1 used soft gouache paintings; the reviewer rightly called them "generic AI storybook", so the
+whole set was re-cut as relief prints: graphic, local (it reads like a Sandpoint gallery print), and nobody else's.
+Hero: dusk over the lake with glacier lilies in the snow (wide + tall crops); the lily in a melt-hole and the same frame
+under snow (the interaction); a winter-to-spring panorama (How it works); a fence with work gloves and a thermos in dark
+pine ink (dads); a table by a window with two cups and a lily (come in / reach out). No people, no faces.
 
 **Motion (calm, cinematic, all off under reduced motion):**
 - Hero painting settles (3 s scale 1.08 -> 1); headline lines rise; the italic clears from a blur like breath on glass.
 - A few slow snowflakes drift in the hero (canvas, ~60 flakes, pauses off-screen).
 - Sections arrive as *frost clearing*: blur 8 px + fade, not slide-ins.
+- A slim Winter / Thaw / Spring rail (wide desktop) fills as you read, so the page itself thaws.
 - The panorama drifts from winter to spring as you scroll past it.
 
 ## 5. The signature interaction: "A quiet minute" (the thaw)
