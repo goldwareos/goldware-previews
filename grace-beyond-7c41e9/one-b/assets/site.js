@@ -48,7 +48,8 @@
     mp.classList.toggle('open',open); mb.setAttribute('aria-expanded',String(open)); }
   if(mb){ mb.addEventListener('click',function(){ menu(mb.getAttribute('aria-expanded')!=='true'); });
     mp.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu(false); }); });
-    d.addEventListener('keydown',function(e){ if(e.key==='Escape' && mb.getAttribute('aria-expanded')==='true'){ menu(false); mb.focus(); } }); }
+    d.addEventListener('keydown',function(e){ if(e.key==='Escape' && mb.getAttribute('aria-expanded')==='true'){ menu(false); mb.focus(); } });
+    addEventListener('scroll',function(){ if(mb.getAttribute('aria-expanded')==='true'){ var hd=d.querySelector('.hdr'); root.style.setProperty('--mp-top',hd.getBoundingClientRect().bottom+'px'); } },{passive:true}); }
 
   /* Reveal on scroll */
   var rv=[].slice.call(d.querySelectorAll('.rv'));
