@@ -4,7 +4,7 @@
   root.classList.remove('no-js');
   var EXIT='https://www.weather.gov/';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CMK='<svg class="cmk" viewBox="0 0 100 200" aria-hidden="true" focusable="false"><circle cx="50" cy="46" r="44"/><path d="M93.6 50C96 112 72 162 16 197l-8-10c38-30 52-62 50-101z"/></svg><span class="sr">,</span>';
+  var CMK='<svg class="cmk" viewBox="66 -466 538 788" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" d="M76 -312V-238Q164 -238 243.5 -215.5Q323 -193 385 -146Q447 -99 483 -26Q519 47 519 148H542Q542 113 510 74Q478 35 426.5 7.5Q375 -20 316 -20Q207 -20 143.5 52Q80 124 80 218Q80 281 115 335.5Q150 390 208 423Q266 456 334 456Q403 456 462.5 417.5Q522 379 558 310Q594 241 594 148Q594 13 529 -91Q464 -195 347.5 -253.5Q231 -312 76 -312Z"/></svg><span class="sr">,</span>';
 
   /* Leave now: instant veil, wipe, replace this page in history, go to a neutral site */
   var veil=d.createElement('div'); veil.id='gb-veil'; body.appendChild(veil);
@@ -116,6 +116,7 @@
     var fe=firstEmpty(); step= fe===-1 ? order(state).length-1 : fe; render();
   }
 
+  d.querySelectorAll('a[href="#f-h"]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var t=d.getElementById('fname'); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); setTimeout(function(){ t.focus({preventScroll:true}); },reduce?0:500); }); });
   /* ---------- Reach-out page: show the borrowed sentence, carry the way, live first-message preview ---------- */
   var epi=d.getElementById('epi');
   var st=null; try{ st=JSON.parse(sessionStorage.getItem('gbw')||'null'); }catch(_){}
@@ -134,7 +135,7 @@
       lab.firstChild.nodeValue= em?'Your email ':'Your phone number '; inp.type=em?'email':'tel'; inp.autocomplete=em?'email':'tel';
       var n=f.fname.value.trim(), hi='Hi'+(n?' '+n:'')+', ', plain=f.plain.checked, novm=f.novm.checked, m;
       if(w==='Text'){ m=plain?hi+'replying to your message. Is now a good time?':hi+'this is the Grace Beyond team, replying to your request.'; mf.textContent='A text from a local 208 number'; }
-      else if(w==='Call'){ m=novm?'(No voicemail. We\u2019ll try again at a time you chose.)':(plain?'Hi, returning your call. No need to call back if now isn\u2019t good.':'Hi, it\u2019s the Grace Beyond team returning your request.'); mf.textContent=novm?'A call from a local 208 number':'If we miss you, a voicemail that says'; }
+      else if(w==='Call'){ m=novm?'(No voicemail. We\u2019ll try again at a time you chose.)':(plain?'Hi, replying to your message. No need to call back if now isn\u2019t good.':'Hi, it\u2019s the Grace Beyond team returning your request.'); mf.textContent=novm?'A call from a local 208 number':'If we miss you, a voicemail that says'; }
       else { m=plain?hi+'thanks for your message. When is a good time to talk?':hi+'this is the Grace Beyond team, replying to your request.'; mf.textContent='An email with the subject \u201c'+(plain?'Following up':'Grace Beyond')+'\u201d'; }
       mq.textContent=m;
       mc.textContent= plain ? 'Our name stays out of it, because \u201cKeep it plain\u201d is ticked.' : 'Tick \u201cKeep it plain\u201d to leave our name out.'; }
