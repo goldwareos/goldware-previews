@@ -25,7 +25,7 @@ PSNW/RCC both have real hierarchy, responsive clarity, strong full-width bands, 
 ## The single idea: AN OPENING
 A folded sheet is neither damaged nor broken. It simply has a hidden inside. Opening it a little makes room for words: hope is not depicted as erasing a past experience, but as allowing another part of life to be seen. The metaphor welcomes women and men, recent experiences and decades-old ones, and makes no assumption about what they feel.
 
-The page is a large plum field carrying a sculptural lavender paper aperture and a lemon interior, edged with orange. The opening repeats in the wordmark, section seams, and the reach-out letter. This is an original abstract SVG/CSS paper sculpture, not a photo or a third-party asset. Its physical shading uses narrow tonal gradients only; no glossy tech-gradient branding.
+The page is a large plum field carrying a sculptural lavender paper opening and a lemon interior, edged with orange. The opening repeats in the wordmark, section seams, and the reach-out aid. After the first cold critique rejected the vector materiality, it is now a bespoke AI-generated studio paper sculpture with matched closed/open states. Photography-style paper texture, physical edge thickness, a single upper-left light source, occlusion and cast shadows carry the dimensionality. Live HTML words appear in the actual exposed interior plane, not a floating card. Two self-hosted WebP images total about 218 KB. No stock photo or third-party asset requests.
 
 ## Visual system
 - Display: Barlow Condensed, semibold. Tall, open, emphatic and human; a real departure from every earlier serif round.
