@@ -210,6 +210,8 @@
         c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'blur(' + (0.7 * dpr).toFixed(1) + 'px)'; c.drawImage(gl, 0, 0); c.filter = 'none'; }
       else c.drawImage(gl, 0, 0);
       c.restore();
+      var bf = c.createLinearGradient(0, H * 0.8, 0, H); bf.addColorStop(0, 'rgba(18,11,29,0)'); bf.addColorStop(1, 'rgba(18,11,29,1)');
+      c.fillStyle = bf; c.fillRect(0, H * 0.8, W, H * 0.2 + 1);
       // a soft vertical smear of light just under the source
       var smH = (H - hz) * (near ? 0.5 : 0.38) * reveal, sm = c.createLinearGradient(0, hz, 0, hz + smH);
       sm.addColorStop(0, rgba(LEMON, (near ? 0.3 : 0.2) * fade)); sm.addColorStop(1, rgba(ORANGE, 0));
@@ -240,7 +242,7 @@
       if (!RM || settling) raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && visible && !d.hidden) raf = requestAnimationFrame(loop); }
-    function aim(clientX) { var r = cv.getBoundingClientRect(); var px = (clientX - r.left) / W; tvx = lx + (px * W - lx) * 1.35; if (!phone && shield) tvx = Math.max(tvx, shield.x1 + 40); moved = true; kick(); }
+    function aim(clientX) { var r = cv.getBoundingClientRect(); var px = (clientX - r.left) / W; tvx = lx + (px * W - lx) * 1.35; if (!phone && shield) { var lim = shield.x1 + 40; if (tvx < lim) tvx = lim - (lim - tvx) * 0.1; } moved = true; kick(); }
     sec.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aim(e.clientX); });
     sec.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,input,label')) aim(e.clientX); });
     sec.addEventListener('touchmove', function (e) { if (e.touches[0]) aim(e.touches[0].clientX); }, { passive: true });
