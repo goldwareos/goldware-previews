@@ -14,10 +14,11 @@
     location.replace(EXIT); }
   window.gbLeave=leave;
   d.querySelectorAll('[data-leave]').forEach(function(b){ b.addEventListener('click',leave); });
-  var presses=[];
+  var presses=[], dirty=false;
+  d.addEventListener('keydown',function(e){ if(e.key==='Shift'){ dirty=false; } else { dirty=true; presses=[]; dots(0); } },true);
   function dots(n){ d.querySelectorAll('.hbtn-leave').forEach(function(b){ b.classList.toggle('counting',n>0);
     [].forEach.call(b.querySelectorAll('.dots i'),function(i,k){ i.classList.toggle('on',k<n); }); }); }
-  d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return; var t=Date.now();
+  d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return; if(dirty){ dirty=false; return; } var t=Date.now();
     presses=presses.filter(function(x){return t-x<5000}); presses.push(t); dots(presses.length);
     if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<5000}); dots(presses.length); },5100); });
   addEventListener('pagehide',wipe);
@@ -58,8 +59,8 @@
   /* ---------- Borrow our words ---------- */
   var W={
     who:{label:'About whom?',opts:[['self','my own abortion'],['partner','my partner\u2019s abortion'],['love','someone I love']]},
-    when:{label:'When?',opts:[['recent','this year'],['years','some years ago'],['long','a long time ago'],['skip','I\u2019d rather not say']]},
-    want:{label:'What would help right now?',opts:[['talk','to talk with someone'],['group','to hear about a group'],['read','to just read for now']]},
+    when:{label:'When?',opts:[['recent','It was this year'],['years','It was some years ago'],['long','It was a long time ago'],['skip','I\u2019d rather not say when']]},
+    want:{label:'What would help right now?',opts:[['talk','to talk with someone'],['group','to hear about a group'],['read','to read for a while']]},
     way:{label:'How should we reach you?',opts:[['Call','a call'],['Text','a text'],['Email','an email']]}
   };
   function txt(k,v){ var o=W[k].opts.filter(function(x){return x[0]===v})[0]; return o?o[1]:''; }
@@ -118,8 +119,9 @@
   var st=null; try{ st=JSON.parse(sessionStorage.getItem('gbw')||'null'); }catch(_){}
   if(epi && complete(st) && st.want!=='read'){
     var e=function(k){ return '<span class="nw"><em>'+txt(k,st[k])+'</em>'; };
-    epi.innerHTML='I\u2019m reaching out about '+e('who')+'.</span> It was '+e('when')+'.</span> Right now I\u2019d like '+e('want')+'.</span> The easiest way to reach me is '+e('way')+CMK+'</span> <span class="after">and the rest can wait.</span>';
-    d.getElementById('epi-cap-default').hidden=true; d.getElementById('epi-cap-yours').hidden=false;
+    epi.innerHTML='I\u2019m reaching out about '+e('who')+'.</span> '+e('when')+'.</span> Right now I\u2019d like '+e('want')+'.</span> The easiest way to reach me is '+e('way')+CMK+'</span> <span class="after">and the rest can wait.</span>';
+    d.getElementById('epi-cap-default').hidden=true; d.getElementById('epi-cap-yours').hidden=false; epi.classList.add('long');
+    if(st.who==='love') d.getElementById('for-love').hidden=false;
   }
   var f=d.querySelector('form[data-preview]');
   if(f){
@@ -135,6 +137,7 @@
       mq.textContent=m;
       mc.textContent= plain ? 'Our name stays out of it, because \u201cKeep it plain\u201d is ticked.' : 'Tick \u201cKeep it plain\u201d to leave our name out.'; }
     f.addEventListener('change',sync); f.addEventListener('input',sync); f.addEventListener('reset',function(){ setTimeout(sync,0); }); sync();
-    f.addEventListener('submit',function(ev){ ev.preventDefault(); if(!f.reportValidity()) return; var ok=d.getElementById('form-ok'); ok.classList.add('show'); ok.focus(); });
+    function send(ev){ if(ev) ev.preventDefault(); if(!f.reportValidity()) return; var ok=d.getElementById('form-ok'); ok.classList.add('show'); ok.focus(); }
+    f.addEventListener('submit',send); f.querySelector('[data-send]').addEventListener('click',send);
   }
 })();
