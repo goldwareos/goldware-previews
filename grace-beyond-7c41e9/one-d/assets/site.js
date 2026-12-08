@@ -14,11 +14,15 @@
     location.replace(EXIT); }
   window.gbLeave=leave;
   d.querySelectorAll('[data-leave]').forEach(function(b){ b.addEventListener('click',leave); });
-  var presses=[];
+  var presses=[], shiftUsed=false;
   function dots(n){ d.querySelectorAll('.pill-leave .dots').forEach(function(g){ [].forEach.call(g.children,function(i,k){ i.classList.toggle('on',k<n); }); }); }
-  d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return; var t=Date.now();
-    presses=presses.filter(function(x){return t-x<5000}); presses.push(t); dots(presses.length);
-    if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<5000}); dots(presses.length); },5100); });
+  function typing(el){ return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)); }
+  d.addEventListener('keydown',function(e){ if(e.key==='Shift'){ shiftUsed=false; return; }
+    shiftUsed=true; if(presses.length){ presses=[]; dots(0); } });
+  d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return;
+    if(shiftUsed || typing(e.target) || typing(d.activeElement)){ shiftUsed=false; return; }
+    var t=Date.now(); presses=presses.filter(function(x){return t-x<2000}); presses.push(t); dots(presses.length);
+    if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<2000}); dots(presses.length); },2100); });
   addEventListener('pagehide',wipe);
 
   /* ---------- Quiet mode: neutral tab, no pictures, blur when you look away ---------- */
@@ -60,11 +64,17 @@
     var i=+sec.dataset.i; rail.forEach(function(r,k){ r.classList.toggle('on',k<=i); });
     var on=sec.classList.contains('shot')||sec.classList.contains('fl'); var hd=d.querySelector('.hud'), rl=d.querySelector('.rail');
     if(hd) hd.classList.toggle('off',!on); if(rl) rl.classList.toggle('off',!on); }
+  var hdr=d.querySelector('.hdr'), pq=false;
+  function prog(){ pq=false; var H=root.scrollHeight-innerHeight; if(hdr) hdr.style.setProperty('--p',H>0?Math.min(1,scrollY/H).toFixed(4):0); }
+  addEventListener('scroll',function(){ if(!pq){ pq=true; requestAnimationFrame(prog); } },{passive:true}); prog();
   var scenes=[].slice.call(d.querySelectorAll('[data-tc]'));
   scenes.forEach(function(s,k){ s.dataset.i=k; });
   if(scenes.length){ setScene(scenes[0]);
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setScene(e.target); }); },{rootMargin:'-48% 0px -48% 0px'});
+      var flp=d.getElementById('first-line');
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return;
+        if(flp && e.target!==flp && flp.classList.contains('said')){ var fr=flp.getBoundingClientRect(); if(fr.top<innerHeight*.6 && fr.bottom>innerHeight*.4) return; }
+        setScene(e.target); }); },{rootMargin:'-48% 0px -48% 0px'});
       scenes.forEach(function(s){ io.observe(s); });
     } }
 
@@ -79,38 +89,36 @@
   var ha=d.querySelector('[data-hero-actions]');
   if(ha && 'IntersectionObserver' in window){ new IntersectionObserver(function(es){ root.classList.toggle('bar-wait',es[0].isIntersecting); }).observe(ha); }
 
-  /* ---------- Say the first line ---------- */
+  /* ---------- Say the first line: the whole screen brightens when you say it ---------- */
   var fl=d.getElementById('first-line');
   if(fl){
-    var stage=fl.querySelector('.stage'), out=fl.querySelector('[data-subs]'), next=fl.querySelector('.fl-next'),
-        lines=[].slice.call(fl.querySelectorAll('.line')), own=fl.querySelector('#own-line'), links=[].slice.call(fl.querySelectorAll('[data-carry]')),
-        notToday=fl.querySelector('[data-not-today]'), clear=fl.querySelector('[data-clear]'), stc=fl.querySelector('.stage-tc');
-    var typer=null, chosen=null;
+    var out=fl.querySelector('[data-subs]'), next=fl.querySelector('.fl-next'), lines=[].slice.call(fl.querySelectorAll('.line')),
+        own=fl.querySelector('#own-line'), sayOwn=fl.querySelector('[data-say-own]'), links=[].slice.call(fl.querySelectorAll('[data-carry]')),
+        notToday=fl.querySelector('[data-not-today]'), clear=fl.querySelector('[data-clear]');
+    var typer=null, timers=[];
     function esc(s){ var x=d.createElement('div'); x.textContent=s; return x.innerHTML; }
-    function subLine(text,cls){ var p=d.createElement('span'); p.className='sub'+(cls?' '+cls:''); p.innerHTML='<span></span>'; out.appendChild(p); return p.firstChild; }
+    function stop(){ clearInterval(typer); typer=null; timers.forEach(clearTimeout); timers=[]; }
+    function later(fn,ms){ timers.push(setTimeout(fn,RM?0:ms)); }
+    function subLine(cls){ var p=d.createElement('span'); p.className='sub'+(cls?' '+cls:''); p.innerHTML='<span></span>'; out.appendChild(p); return p.firstChild; }
     function typeInto(el,text,done){ if(RM){ el.textContent=text; if(done) done(); return; }
-      var i=0; el.innerHTML='<i class="caret"></i>'; clearInterval(typer);
+      var i=0; clearInterval(typer); el.innerHTML='<i class="caret"></i>';
       typer=setInterval(function(){ i++; el.innerHTML=esc(text.slice(0,i))+(i<text.length?'<i class="caret"></i>':'');
-        if(i>=text.length){ clearInterval(typer); typer=null; if(done) setTimeout(done,RM?0:700); } },32); }
-    function setLinks(idx){ links.forEach(function(a){ var u=a.getAttribute('data-base'); a.href=u+(idx!=null?(u.indexOf('?')<0?'?':'&')+'l='+idx:'')+(a.dataset.hash||''); }); }
-    function ready(on){ next.classList.toggle('ready',on); if(!on && stc) stc.textContent='06:02 AM \u00B7 STILL DARK'; }
-    function say(text,idx){ chosen=idx; out.innerHTML=''; stage.classList.remove('lit'); void stage.offsetWidth;
-      var a=subLine(text); typeInto(a,'\u201C'+text+'\u201D',function(){
-        stage.classList.add('lit'); if(stc) stc.textContent='06:02 AM \u00B7 FIRST LIGHT';
-        var b=subLine(''); typeInto(b,'That\u2019s all you\u2019d need to say. One line is enough to start.',function(){ ready(true); }); });
-      setLinks(idx); }
-    lines.forEach(function(b,k){ b.addEventListener('click',function(){ lines.forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); if(own) own.value='';
-      say(b.dataset.say,k); }); });
-    if(own){ own.addEventListener('input',function(){ lines.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-        clearInterval(typer); out.innerHTML=''; var v=own.value.trim(); stage.classList.toggle('lit',v.length>0);
-        if(v){ subLine('').textContent='\u201C'+v+'\u201D'; subLine('').textContent='That\u2019s all you\u2019d need to say.'; } setLinks(null); ready(v.length>0); });
-      own.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); } }); }
-    if(notToday) notToday.addEventListener('click',function(){ clearInterval(typer); out.innerHTML=''; stage.classList.remove('lit');
-      lines.forEach(function(x){ x.setAttribute('aria-pressed','false'); }); if(own) own.value=''; ready(false);
-      var a=subLine('','ghost'); typeInto(a,'That\u2019s okay. This will still be here, and so will we.'); });
-    if(clear) clear.addEventListener('click',function(){ clearInterval(typer); out.innerHTML=''; stage.classList.remove('lit'); if(own) own.value='';
-      lines.forEach(function(x){ x.setAttribute('aria-pressed','false'); }); ready(false); subLine('','ghost').textContent='[ the line you\u2019d say goes here ]'; });
-    ready(false); setLinks(null);
+        if(i>=text.length){ clearInterval(typer); typer=null; if(done) later(done,650); } },34); }
+    function setLinks(idx){ links.forEach(function(a){ var u=a.getAttribute('data-base'); a.href=u+(idx!=null?'?l='+idx:'')+(a.dataset.hash||''); }); }
+    function light(on){ fl.classList.toggle('lit',on); fl.dataset.frame=on?'firstlight':'night'; setScene(fl); }
+    function toTop(){ var r=fl.getBoundingClientRect(); if(Math.abs(r.top)>4) scrollTo({top:scrollY+r.top,behavior:'auto'}); setScene(fl); }
+    function scene(text,idx){ stop(); out.innerHTML=''; fl.classList.add('said'); fl.classList.remove('today'); next.hidden=true; setLinks(idx); toTop();
+      var a=subLine(); typeInto(a,'\u201C'+text+'\u201D',function(){ light(true);
+        later(function(){ var b=subLine(); typeInto(b,'That\u2019s all you\u2019d need to say. One line is enough to start.',function(){ next.hidden=false; }); },900); }); }
+    lines.forEach(function(b,k){ b.addEventListener('click',function(){ if(own) own.value=''; scene(b.dataset.say,k); }); });
+    function ownSay(){ var v=(own.value||'').trim(); if(!v){ own.focus(); return; } scene(v,null); }
+    if(sayOwn) sayOwn.addEventListener('click',ownSay);
+    if(own) own.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ownSay(); } });
+    function reset(){ stop(); out.innerHTML=''; fl.classList.remove('said','today'); next.hidden=true; light(false); setLinks(null); if(own) own.value=''; }
+    if(clear) clear.addEventListener('click',function(){ reset(); toTop(); var f=lines[0]; if(f) f.focus({preventScroll:true}); });
+    if(notToday) notToday.addEventListener('click',function(){ stop(); out.innerHTML=''; fl.classList.add('today'); light(false); if(own) own.value='';
+      var a=subLine('ghost'); typeInto(a,'That\u2019s okay. Not today is an answer too.',function(){ var b=subLine('ghost'); typeInto(b,'It will still be here. So will we.'); }); });
+    setLinks(null);
     addEventListener('pagehide',function(){ if(own) own.value=''; });
   }
 
