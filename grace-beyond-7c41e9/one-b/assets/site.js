@@ -15,12 +15,13 @@
   window.gbLeave=leave;
   d.querySelectorAll('[data-leave]').forEach(function(b){ b.addEventListener('click',leave); });
   var presses=[], dirty=false;
+  d.addEventListener('mousedown',function(){ dirty=true; presses=[]; dots(0); },true);
   d.addEventListener('keydown',function(e){ if(e.key==='Shift'){ dirty=false; } else { dirty=true; presses=[]; dots(0); } },true);
   function dots(n){ d.querySelectorAll('.hbtn-leave').forEach(function(b){ b.classList.toggle('counting',n>0);
     [].forEach.call(b.querySelectorAll('.dots i'),function(i,k){ i.classList.toggle('on',k<n); }); }); }
   d.addEventListener('keyup',function(e){ if(e.key!=='Shift') return; if(dirty){ dirty=false; return; } var t=Date.now();
-    presses=presses.filter(function(x){return t-x<5000}); presses.push(t); dots(presses.length);
-    if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<5000}); dots(presses.length); },5100); });
+    presses=presses.filter(function(x){return t-x<2000}); presses.push(t); dots(presses.length);
+    if(presses.length>=3) leave(); else setTimeout(function(){ var n=Date.now(); presses=presses.filter(function(x){return n-x<2000}); dots(presses.length); },2100); });
   addEventListener('pagehide',wipe);
 
   /* Quiet mode: neutral title + icon, prints hidden, blur when you look away */
@@ -63,6 +64,7 @@
     want:{label:'What would help right now?',opts:[['talk','to talk with someone'],['group','to hear about a group'],['read','to read for a while']]},
     way:{label:'How should we reach you?',opts:[['Call','a call'],['Text','a text'],['Email','an email']]}
   };
+  var HINT={who:'(whom)',when:'(when it was)',want:'(what would help)',way:'(how)'};
   function txt(k,v){ var o=W[k].opts.filter(function(x){return x[0]===v})[0]; return o?o[1]:''; }
   function order(st){ return st && st.want==='read' ? ['who','when','want'] : ['who','when','want','way']; }
   function complete(st){ return !!st && order(st).every(function(k){ return st[k]; }); }
@@ -82,7 +84,7 @@
       if(step>=o.length) step=o.length-1;
       clWay.hidden=readOnly; clDot.hidden=readOnly; d.getElementById('end-read').hidden=!readOnly;
       Object.keys(slots).forEach(function(k){ var s=slots[k], v=state[k];
-        s.textContent= v ? txt(k,v) : '\u2002\u2002\u2002\u2002';
+        s.textContent= v ? txt(k,v) : HINT[k];
         s.classList.toggle('empty',!v);
         s.setAttribute('aria-label',W[k].label+' '+(v?txt(k,v):'not chosen yet')+'. Change');
         if(o[step]===k) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
