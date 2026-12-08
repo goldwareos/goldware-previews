@@ -49,8 +49,10 @@
   if(ha && 'IntersectionObserver' in window){ new IntersectionObserver(function(es){ root.classList.toggle('bar-wait',es[0].isIntersecting); }).observe(ha); }
 
   /* phone bar steps aside while the thaw is on screen */
-  var th=d.getElementById('thaw');
-  if(th && 'IntersectionObserver' in window){ new IntersectionObserver(function(es){ root.classList.toggle('bar-thaw',es[0].isIntersecting); },{threshold:0.05}).observe(th); }
+  var quietZones=[].slice.call(d.querySelectorAll('#thaw,.comein,.foot'));
+  if(quietZones.length && 'IntersectionObserver' in window){ var qv=new Set();
+    var qio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) qv.add(e.target); else qv.delete(e.target); }); root.classList.toggle('bar-thaw',qv.size>0); },{threshold:0.02});
+    quietZones.forEach(function(z){ qio.observe(z); }); }
 
   /* season rail: the page goes from winter to spring as you read */
   var rail=d.querySelector('.rail');
@@ -153,13 +155,13 @@
     function kick(){ if(!raf){ lastT=0; raf=requestAnimationFrame(loop); } }
     function start(x,y){ if(finished) return; holding=true; tw.classList.add('holding'); if(x!=null){ px=x; py=y; } kick(); }
     function stop(){ if(!holding) return; holding=false; tw.classList.remove('holding','inhale','exhale'); phase='';
-      if(!finished){ if(warmed<1.2){ cue.textContent='Keep holding'; st.textContent='Keep your thumb there. It takes one slow breath.'; }
+      if(!finished){ if(warmed<1.2){ addHeat(px,py,.9,4.5); kick(); cue.textContent='Keep holding'; st.textContent='Keep your thumb there. It takes one slow breath.'; }
         else { cue.textContent='Hold again'; st.textContent='That\u2019s okay. The warmth stays. Hold again whenever you like.'; } } }
     function finish(){ finished=true; holding=false; autoRun=false; finishing=0.0001; phase='';
       tw.classList.remove('holding','inhale','exhale'); tw.classList.add('bloom'); prog.style.strokeDasharray='100 100';
-      st.textContent='The snow has given way.'; sec.classList.add('done'); kick();
-      setTimeout(function(){ done.hidden=false; done.classList.add('in'); done.focus({preventScroll:true});
-        if(innerWidth<=900){ var r=done.getBoundingClientRect(); if(r.top>innerHeight*0.7) scrollBy({top:r.top-innerHeight*0.45,behavior:RM.matches?'auto':'smooth'}); } }, RM.matches?50:1600); }
+      st.textContent= innerWidth<=900 ? 'The snow has given way. Your next step is just below.' : 'The snow has given way.'; sec.classList.add('done'); kick();
+      setTimeout(function(){ done.classList.remove('pending'); done.removeAttribute('aria-hidden'); done.classList.add('in'); done.focus({preventScroll:true});
+        }, RM.matches?50:1600); }
     function local(e){ var r=tw.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]; }
     hold.addEventListener('pointerdown',function(e){ if(e.button>0) return; var p=local(e); try{hold.setPointerCapture(e.pointerId);}catch(_){} start(p[0],p[1]); });
     hold.addEventListener('pointermove',function(e){ if(!holding) return; var p=local(e); px=px*.7+p[0]*.3; py=py*.7+p[1]*.3; });
@@ -171,7 +173,7 @@
     hold.addEventListener('click',function(e){ e.preventDefault(); });
     auto.addEventListener('click',function(){ if(finished) return; autoRun=true; px=N/2; py=N*.5; start(); });
     again.addEventListener('click',function(){ heat.fill(0); warmed=0; finished=false; finishing=0; autoRun=false; holding=false;
-      tw.classList.remove('bloom'); sec.classList.remove('done'); done.hidden=true; done.classList.remove('in');
+      tw.classList.remove('bloom'); sec.classList.remove('done'); done.classList.add('pending'); done.setAttribute('aria-hidden','true'); done.classList.remove('in');
       prog.style.strokeDasharray='0 100'; cue.textContent='Hold here'; st.textContent=''; draw(); hold.focus(); });
     addEventListener('resize',function(){ size(); draw(); });
   }
