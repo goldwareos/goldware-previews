@@ -295,3 +295,16 @@ body.away main,body.away .foot{filter:blur(18px)}
   .feel{padding-bottom:88px}
   .come::after{right:-30%;top:4%;width:90vw}
 }
+
+/* fixes round 3 */
+html,body{overflow-x:clip}
+.come{overflow:clip}
+.foot p a{display:inline-block;padding:11px 3px;margin:-11px -3px}
+@media (max-width:820px){
+  .q{padding:80px var(--pad) 72px}
+  .feel{padding:40px var(--pad) 72px}
+  .words{margin-bottom:48px}
+  .path{padding:80px var(--pad)}
+  .faith{padding:80px var(--pad) 96px}
+  .js .rv{transform:translateY(10px);transition-duration:.8s}
+}

@@ -91,14 +91,14 @@
 
   function Scene(sec) {
     var near = sec.getAttribute('data-scene') === 'near';
-    var cv = sec.querySelector('canvas'), cx = cv.getContext('2d'), lamp = sec.querySelector('.lamp');
-    var home = 0, W = 0, H = 0, dpr = 1, phone = false, hz = 0, lx = 0, ly = 0, vx = 0, tvx = 0, ridge = [], ripples = [], dashes = [];
+    var cv = sec.querySelector('canvas'), cx = cv.getContext('2d'), gl = d.createElement('canvas'), gx = gl.getContext('2d'), canF = 'filter' in cx, lamp = sec.querySelector('.lamp');
+    var shield = null, home = 0, W = 0, H = 0, dpr = 1, phone = false, hz = 0, lx = 0, ly = 0, vx = 0, tvx = 0, ridge = [], ripples = [], dashes = [];
     var start = performance.now(), visible = false, hot = false, moved = false, raf = 0, lastDraw = 0;
     var R = rnd(near ? 777 : 4242);
     function layout() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight; phone = innerWidth <= 820;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.width = cv.width; gl.height = cv.height;
       hz = H * (near ? (phone ? 0.36 : 0.34) : (phone ? 0.50 : 0.57));
       lx = W * (near ? (phone ? 0.62 : 0.72) : (phone ? 0.78 : 0.70));
       ly = hz - (near ? 3 : 2);
@@ -124,6 +124,9 @@
         var s = Math.pow((k + 1) / rows, 1.7), n = 1 + Math.floor(r4() * (1 + s * 3));
         for (var j = 0; j < n; j++) dashes.push({ s: s, u: r4() * 2 - 1, p: r4() * 6.28, sp: 0.5 + r4() * 1.3, l: 0.6 + r4() * 0.8 });
       }
+      shield = null;
+      var tc = sec.querySelector('.hero-low, .close-copy');
+      if (tc && !phone) { var cr = cv.getBoundingClientRect(), tr = tc.getBoundingClientRect(); shield = { x0: tr.left - cr.left - 20, x1: tr.right - cr.left + 30, y0: tr.top - cr.top - 30, y1: tr.bottom - cr.top + 10 }; }
       if (lamp) { lamp.style.left = lx + 'px'; lamp.style.top = (ly + cv.offsetTop) + 'px'; }
       draw(performance.now());
     }
@@ -185,6 +188,7 @@
       }
       // the path of light: runs from the light straight to the viewer
       var spread = (near ? (phone ? 260 : 520) : (phone ? 130 : 260)) * (hot ? 1.12 : 1);
+      var g2 = gx; g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, gl.width, gl.height); g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.lineCap = 'round';
       for (var n = 0; n < dashes.length; n++) {
         var ds = dashes[n]; if (ds.s > reveal) continue;
         var yy = hz + 2 + (H - hz - 2) * ds.s, cxp = lx + (vx - lx) * ds.s;
@@ -192,13 +196,20 @@
         var px = cxp + ds.u * w * 0.5 * (0.55 + 0.45 * Math.abs(ds.u)) + drift;
         var tw = RM ? 0.8 : 0.5 + 0.5 * Math.sin(t * ds.sp + ds.p);
         var a = (0.95 - ds.s * 0.45) * (0.3 + 0.7 * tw) * fade * (1 - Math.abs(ds.u) * 0.55);
+        if (shield && px > shield.x0 && px < shield.x1 && yy > shield.y0 && yy < shield.y1) a *= 0.18;
         var len = (2 + ds.s * (near ? 54 : 30)) * ds.l;
-        var col = mix(LEMON, ORANGE, Math.min(1, ds.s * 1.25)), lw = Math.max(0.8, ds.s * (near ? 3.2 : 2.4));
-        c.strokeStyle = rgba(col, a * 0.22); c.lineWidth = lw * 3.2;
-        c.beginPath(); c.moveTo(px - len * 0.6, yy); c.lineTo(px + len * 0.6, yy); c.stroke();
-        c.strokeStyle = rgba(col, a); c.lineWidth = lw;
-        c.beginPath(); c.moveTo(px - len / 2, yy); c.lineTo(px + len / 2, yy); c.stroke();
+        var col = mix(LEMON, ORANGE, Math.min(1, ds.s * 1.25)), lw = Math.max(0.9, ds.s * (near ? 3.4 : 2.6) * (0.55 + ds.l * 0.6));
+        g2.strokeStyle = rgba(col, a * 0.22); g2.lineWidth = lw * 3.2;
+        g2.beginPath(); g2.moveTo(px - len * 0.6, yy); g2.lineTo(px + len * 0.6, yy); g2.stroke();
+        g2.strokeStyle = rgba(col, a); g2.lineWidth = lw;
+        g2.beginPath(); g2.moveTo(px - len / 2, yy); g2.lineTo(px + len / 2, yy); g2.stroke();
       }
+      // composite the glints: wide bloom, then a softened core
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      if (canF) { c.globalAlpha = 0.85; c.filter = 'blur(' + Math.round(7 * dpr) + 'px)'; c.globalCompositeOperation = 'lighter'; c.drawImage(gl, 0, 0);
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'blur(' + (0.7 * dpr).toFixed(1) + 'px)'; c.drawImage(gl, 0, 0); c.filter = 'none'; }
+      else c.drawImage(gl, 0, 0);
+      c.restore();
       // a soft vertical smear of light just under the source
       var smH = (H - hz) * (near ? 0.5 : 0.38) * reveal, sm = c.createLinearGradient(0, hz, 0, hz + smH);
       sm.addColorStop(0, rgba(LEMON, (near ? 0.3 : 0.2) * fade)); sm.addColorStop(1, rgba(ORANGE, 0));
@@ -224,12 +235,12 @@
     function loop(now) {
       raf = 0;
       if (!visible || d.hidden) return;
-      draw(now);
+      if (now - lastDraw > 30) draw(now);
       var settling = Math.abs(tvx - vx) > 0.5 || (!moved && (now - start) < 5600);
       if (!RM || settling) raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && visible && !d.hidden) raf = requestAnimationFrame(loop); }
-    function aim(clientX) { var r = cv.getBoundingClientRect(); var px = (clientX - r.left) / W; tvx = lx + (px * W - lx) * 1.35; moved = true; kick(); }
+    function aim(clientX) { var r = cv.getBoundingClientRect(); var px = (clientX - r.left) / W; tvx = lx + (px * W - lx) * 1.35; if (!phone && shield) tvx = Math.max(tvx, shield.x1 + 40); moved = true; kick(); }
     sec.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aim(e.clientX); });
     sec.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,input,label')) aim(e.clientX); });
     sec.addEventListener('touchmove', function (e) { if (e.touches[0]) aim(e.touches[0].clientX); }, { passive: true });
