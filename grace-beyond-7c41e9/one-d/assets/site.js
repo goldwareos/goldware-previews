@@ -95,7 +95,7 @@
     var out=fl.querySelector('[data-subs]'), next=fl.querySelector('.fl-next'), lines=[].slice.call(fl.querySelectorAll('.line')),
         own=fl.querySelector('#own-line'), sayOwn=fl.querySelector('[data-say-own]'), links=[].slice.call(fl.querySelectorAll('[data-carry]')),
         notToday=fl.querySelector('[data-not-today]'), clear=fl.querySelector('[data-clear]');
-    var typer=null, timers=[];
+    var typer=null, timers=[], live=fl.querySelector('[data-live]');
     function esc(s){ var x=d.createElement('div'); x.textContent=s; return x.innerHTML; }
     function stop(){ clearInterval(typer); typer=null; timers.forEach(clearTimeout); timers=[]; }
     function later(fn,ms){ timers.push(setTimeout(fn,RM?0:ms)); }
@@ -109,15 +109,18 @@
     function toTop(){ var r=fl.getBoundingClientRect(); if(Math.abs(r.top)>4) scrollTo({top:scrollY+r.top,behavior:'auto'}); setScene(fl); }
     function scene(text,idx){ stop(); out.innerHTML=''; fl.classList.add('said'); fl.classList.remove('today'); next.hidden=true; setLinks(idx); toTop();
       var a=subLine(); typeInto(a,'\u201C'+text+'\u201D',function(){ light(true);
-        later(function(){ var b=subLine(); typeInto(b,'That\u2019s all you\u2019d need to say. One line is enough to start.',function(){ next.hidden=false; }); },900); }); }
+        later(function(){ var b=subLine(); typeInto(b,'That\u2019s all you\u2019d need to say. One line is enough to start.',function(){ next.hidden=false;
+          var f=next.querySelector('[data-carry]'); if(f) f.focus({preventScroll:true}); }); },900); });
+      if(live) live.textContent='You said: \u201C'+text+'\u201D. That\u2019s all you\u2019d need to say. One line is enough to start. Ways to send it follow.'; }
     lines.forEach(function(b,k){ b.addEventListener('click',function(){ if(own) own.value=''; scene(b.dataset.say,k); }); });
     function ownSay(){ var v=(own.value||'').trim(); if(!v){ own.focus(); return; } scene(v,null); }
     if(sayOwn) sayOwn.addEventListener('click',ownSay);
     if(own) own.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); ownSay(); } });
-    function reset(){ stop(); out.innerHTML=''; fl.classList.remove('said','today'); next.hidden=true; light(false); setLinks(null); if(own) own.value=''; }
+    function reset(){ stop(); out.innerHTML=''; if(live) live.textContent=''; fl.classList.remove('said','today'); next.hidden=true; light(false); setLinks(null); if(own) own.value=''; }
     if(clear) clear.addEventListener('click',function(){ reset(); toTop(); var f=lines[0]; if(f) f.focus({preventScroll:true}); });
     if(notToday) notToday.addEventListener('click',function(){ stop(); out.innerHTML=''; fl.classList.add('today'); light(false); if(own) own.value='';
-      var a=subLine('ghost'); typeInto(a,'That\u2019s okay. Not today is an answer too.',function(){ var b=subLine('ghost'); typeInto(b,'It will still be here. So will we.'); }); });
+      var a=subLine('ghost'); typeInto(a,'That\u2019s okay. Not today is an answer too.',function(){ var b=subLine('ghost'); typeInto(b,'It will still be here. So will we.',function(){ if(clear) clear.focus({preventScroll:true}); }); });
+      if(live) live.textContent='That\u2019s okay. Not today is an answer too. It will still be here. So will we.'; });
     setLinks(null);
     addEventListener('pagehide',function(){ if(own) own.value=''; });
   }
@@ -126,14 +129,18 @@
   var said=d.querySelector('[data-said]');
   if(said){ var LINES=JSON.parse(d.getElementById('lines-json').textContent), l=parseInt(q.get('l'),10);
     var wrap=d.querySelector('[data-carry-wrap]'), pick=d.querySelector('[data-pick]'), copy=d.querySelector('[data-copy]'), cstat=d.querySelector('[data-copy-status]');
-    function put(i){ said.textContent=LINES[i]; wrap.hidden=false; pick.hidden=true; }
-    if(!isNaN(l) && LINES[l]) put(l); else { wrap.hidden=true; pick.hidden=false; }
+    function sms(t){ d.querySelectorAll('[data-sms]').forEach(function(a){ var u=a.getAttribute('href').split('?')[0]; a.href=t?u+'?&body='+encodeURIComponent(t):u; }); }
+    function put(i){ said.textContent=LINES[i]; wrap.hidden=false; pick.hidden=true; sms(LINES[i]); }
+    if(!isNaN(l) && LINES[l]){ put(l); var land=function(){ var y=wrap.getBoundingClientRect().top+scrollY-(d.querySelector('.hdr').offsetHeight+24); scrollTo(0,Math.max(0,y)); };
+      if(location.hash){ setTimeout(land,30); addEventListener('load',function(){ setTimeout(land,30); }); } }
+    else { wrap.hidden=true; pick.hidden=false; }
     d.querySelectorAll('[data-pick] button').forEach(function(b){ b.addEventListener('click',function(){ put(+b.dataset.i); said.focus(); }); });
     var chg=d.querySelector('[data-change]'); if(chg) chg.addEventListener('click',function(){ wrap.hidden=true; pick.hidden=false; pick.querySelector('button').focus(); });
     if(copy) copy.addEventListener('click',function(){ var t=said.textContent;
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cstat.textContent='Copied. It\u2019s only on your clipboard, nowhere else.'; },
         function(){ cstat.textContent='Copy didn\u2019t work here. You can type it, or just say hi.'; }); });
   }
+  var chat=d.querySelector('[data-chat]'); if(chat) chat.addEventListener('click',function(){ d.querySelector('[data-chat-note]').textContent='Preview: on the live site a private chat opens here. It doesn\u2019t counsel or diagnose; it connects you with a real person.'; });
   d.querySelectorAll('form[data-preview]').forEach(function(f){
     var inp=f.querySelector('[name=reach]'), lab=f.querySelector('[data-reach-label]'), fm=d.querySelector('[data-firstmsg]');
     function msg(){ if(!fm) return; var w=(f.querySelector('input[name=way]:checked')||{}).value||'Text', n=f.fname.value.trim(), hi='Hi'+(n?' '+n:'')+', ';
@@ -144,6 +151,8 @@
       fm.textContent=s; }
     f.querySelectorAll('input[name=way]').forEach(function(r){ r.addEventListener('change',function(){ var em=r.value==='Email'; lab.textContent=em?'Your email':'Your phone number'; inp.type=em?'email':'tel'; inp.autocomplete='off'; }); });
     f.addEventListener('input',msg); f.addEventListener('change',msg); f.addEventListener('reset',function(){ setTimeout(msg,0); }); msg();
-    f.addEventListener('submit',function(e){ e.preventDefault(); if(!f.reportValidity()) return; var m=f.querySelector('.form-ok'); m.classList.add('show'); m.focus(); });
+    var fe=f.querySelector('[data-form-err]');
+    f.addEventListener('submit',function(e){ e.preventDefault(); if(!f.checkValidity()){ if(fe) fe.hidden=false; var bad=f.querySelector(':invalid'); if(bad) bad.focus(); return; }
+      if(fe) fe.hidden=true; var m=f.querySelector('.form-ok'); m.classList.add('show'); m.focus(); });
   });
 })();
