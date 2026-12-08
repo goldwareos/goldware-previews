@@ -114,3 +114,16 @@
 @media(min-width:761px) and (max-width:900px){.object .paper-photo{width:145%;left:-22.5%}.object .letter{inset:32% 8% 25% 25%}.letter blockquote{font-size:25px;margin-bottom:12px}.letter .eyebrow{font-size:10px;margin-bottom:10px}.letter-controls a,.letter-controls button{font-size:10px}.letter .close-letter{top:-12px;right:-4px}.object-caption{display:none}}
 @media(max-width:360px){.object .letter{inset:72px 30px 114px 40px}.letter blockquote{font-size:25px;line-height:1.08}.letter-controls a,.letter-controls button{font-size:9px}.safety button{white-space:nowrap;font-size:10px;padding:6px 9px}.safety-label{font-size:9px}.quiet .object .letter{inset:auto}}
 @media(prefers-reduced-motion:reduce){.object.open .paper-door{transform:none}.paper-door{transition:none}}
+/* Finish round: plates re-lit onto the page plum (no stage), one real paper seam pine -> lavender. */
+.paper-stage:after{display:none}
+.invitation:before{display:none}
+.seam{background:var(--lav);line-height:0;margin-top:-1px}
+.seam img{display:block;width:100%;height:auto}
+.support{padding-bottom:56px}
+.invitation{padding-top:30px}
+@media(max-width:760px){.seam img{height:96px;object-fit:cover;object-position:82% 50%}.support{padding-bottom:40px}.invitation{padding-top:22px}}
+@media(min-width:761px) and (max-width:900px){.object .paper-photo{width:122%;left:-11%}}
+/* Plates now carry the page plum, so fade only the image's own outer 5% (never the object) and stop clipping it. */
+@media(min-width:761px){.paper-stage{mask-image:none;overflow:visible}.paper-photo{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(0deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}}
+@media(max-width:760px){.paper-stage{mask-image:none}.paper-photo,.object.open .paper-photo{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(0deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}}
+@media(max-width:760px){.object:not(.open) .paper-stage{overflow:visible;width:60%}.object:not(.open) .paper-photo{width:auto;height:205px;aspect-ratio:1;left:-4%;top:-15px;object-fit:contain}}
