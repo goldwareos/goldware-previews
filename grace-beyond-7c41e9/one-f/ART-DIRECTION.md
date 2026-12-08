@@ -45,6 +45,12 @@ Only FACTS.md supplies ministry facts. No prices, schedules, staff names, guaran
 
 Both pages: Leave now plus Shift x3, instant blank and location.replace to neutral weather, honest history caveat, quiet mode, no trackers, no third-party runtime requests. Reach-out is explicitly a non-sending design preview. It asks only first name, contact method/contact detail and permission; no story textarea. Typed values clear on pagehide/Leave and successful preview. No local/session storage. No real local hours invented. After-hours note says this preview is not monitored; local handling awaits confirmation. 988/911 are present for urgent help. Do not contact Janine.
 
+## Second-look refinement
+
+The support index now physically approaches the next step: the title “A little closer,” increasingly nearward rows, and a sloping pine-to-purple shoreline make one transition into the first-words scene. On phone that scene is a shallow 136px shared stage, sticky beneath the safety controls while the choices and response are read. This develops the opening metaphor rather than repeating another photo hero. Reduced motion keeps the same complete composition. Privacy guidance uses a dedicated top exit row and begins at its heading; the form starts sooner on a phone. Action arrows now distinguish same-page, forward, disclosure and external destinations.
+
+GPU work begins only after pointer/tap intent. The original image is immediately available without WebGL. No offscreen renderer is initialized at load, and only the near-shore renderer is started by a phone choice. This keeps the initial phone path light.
+
 ## Verification / release
 
 Build through build.py into own site/ and copy only to grace-beyond-7c41e9/one-f/. Full QA at 390, 768, 1024, 1440, axe on both pages and changed states, request/console checks, keyboard/exit tests, reduced-motion/quiet checks. Independent cold URL critique, fixes and re-review before boss report. Report as ready for the boss's second look, not approved for client launch.
