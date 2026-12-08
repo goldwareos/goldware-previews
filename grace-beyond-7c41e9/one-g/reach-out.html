@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Grace Beyond</title>
+<meta name="description" content="Reach out quietly. A first name is enough.">
+<meta name="theme-color" content="#F6EEC3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23120B1D'/%3E%3Ccircle cx='16' cy='13' r='4' fill='%23F6EEC3'/%3E%3Cpath d='M15 20h2M14 23h4M13 26h6' stroke='%23DA6220' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/one.css?v=4695db2a">
+<script src="assets/one.js?v=02cb957a" defer></script>
+</head>
+<body class="inside">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" data-top>
+  <a class="mark" href="./" aria-label="Grace Beyond, home (working name)">Grace Beyond<span class="wn">working name</span></a>
+  <div class="top-r"><button class="quiet" type="button" data-quiet aria-pressed="false" title="Plain tab title and a calmer screen">Quiet</button><a class="leave" href="https://www.weather.gov/" rel="noreferrer nofollow" data-leave title="Leave now (or press Shift three times)">Leave now<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+</header>
+<main id="main">
+<section class="come" aria-labelledby="h1">
+  <p class="label rise r1">Reach out &middot; Sandpoint &middot; North Idaho</p>
+  <h1 id="h1" class="rise r2">Come <em>in</em>.</h1>
+  <p class="lede rise r3">You don&rsquo;t need to know what to say. A first name is enough.</p>
+</section>
+
+<section class="ways" aria-labelledby="ways-h">
+  <h2 id="ways-h" class="label">Three ways in. Choose any.</h2>
+  <ol class="doors">
+    <li><h3>Call</h3><p>Talk with a trained member of our team.<span class="tbd">Our local (208) number is being set up.</span></p></li>
+    <li><h3>Text</h3><p>The same local number. Many people find it easier to start by text.<span class="tbd">Our local (208) number is being set up.</span></p></li>
+    <li><h3><a href="#write">Write here</a></h3><p>A first name and a way to reach you. We&rsquo;ll reply within one business day.</p></li>
+  </ol>
+</section>
+
+<section class="write" id="write" aria-labelledby="write-h">
+  <div class="never">
+    <h2 id="write-h">Write to us</h2>
+    <p class="label">What we&rsquo;ll never ask</p>
+    <ul><li>Your last name</li><li>Your story</li><li>When it happened</li><li>Anything medical</li><li>Whether you go to church</li></ul>
+  </div>
+  <form class="form" data-preview>
+    <div class="f">
+      <label for="fname">First name</label>
+      <p class="hint" id="fname-h">Any name is fine, or just an initial.</p>
+      <input id="fname" name="fname" autocomplete="off" required aria-describedby="fname-h">
+    </div>
+    <fieldset class="f">
+      <legend>How should we reach you?</legend>
+      <div class="opts">
+        <label><input type="radio" name="way" value="Text" checked> Text</label>
+        <label><input type="radio" name="way" value="Call"> Call</label>
+        <label><input type="radio" name="way" value="Email"> Email</label>
+      </div>
+    </fieldset>
+    <div class="f">
+      <label for="reach" data-reach-label>Your phone number</label>
+      <input id="reach" name="reach" type="tel" autocomplete="off" required>
+    </div>
+    <fieldset class="f">
+      <legend>When is it safe to reach you? <span class="opt">Optional</span></legend>
+      <div class="opts">
+        <label><input type="checkbox" name="when" value="mornings"> Mornings</label>
+        <label><input type="checkbox" name="when" value="afternoons"> Afternoons</label>
+        <label><input type="checkbox" name="when" value="evenings"> Evenings</label>
+      </div>
+    </fieldset>
+    <fieldset class="f">
+      <legend>Keeping it discreet</legend>
+      <div class="opts col">
+        <label><input type="checkbox" name="plain" checked> Keep our messages plain, with no ministry name</label>
+        <label data-vm><input type="checkbox" name="vm"> It&rsquo;s okay to leave a voicemail</label>
+      </div>
+    </fieldset>
+    <p class="first" aria-live="polite" data-first></p>
+    <label class="perm"><input type="checkbox" name="ok" required> Yes, you may contact me.</label>
+    <p class="next">A real person, a trained member of our team, reads this during business hours and replies within one business day. Nothing is shared.</p>
+    <p class="hours" data-hours data-night-only></p>
+    <button class="btn" type="submit">Send quietly</button>
+    <p class="pv">Preview only: this form does not send, and nothing you type is stored.</p>
+    <div class="ok" data-ok tabindex="-1" hidden>
+      <p class="ok-h">Thank you<span data-ok-name></span>.</p>
+      <p>In the finished site, a trained member of our team would reply within one business day. <b>This preview sent nothing.</b> If you&rsquo;re in danger now, <a href="tel:988">call</a> or <a href="sms:988">text 988</a>.</p>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <section aria-labelledby="f-danger">
+      <h2 id="f-danger" class="label">In danger right now</h2>
+      <p>This isn&rsquo;t a crisis line, and no one is watching messages in real time. If you&rsquo;re in danger or thinking about ending your life, <a href="tel:988">call</a> or <a href="sms:988">text 988</a>, any hour. In an emergency, <a href="tel:911">call 911</a>.</p>
+    </section>
+    <section aria-labelledby="f-hours">
+      <h2 id="f-hours" class="label">After hours</h2>
+      <p>We reply within one business day. If you need to talk tonight, H3Helpline answers 24/7: <a class="nw" href="tel:+18667217881">call</a> or <a class="nw" href="sms:+18667217881">text (866)&nbsp;721&#8209;7881</a>.</p>
+    </section>
+    <section aria-labelledby="f-priv">
+      <h2 id="f-priv" class="label">Your privacy</h2>
+      <p>No trackers, no cookies, no analytics. Nothing here is sent to Facebook, Google or anyone else. <b>Leave now</b> (or Shift three times) hides this page; it doesn&rsquo;t erase your history, so a private window leaves less behind.</p>
+    </section>
+    <section aria-labelledby="f-cons">
+      <h2 id="f-cons" class="label">Considering an abortion?</h2>
+      <p>This place is for after. For anything before, our friends at <a href="https://lifechoicespc.org/" rel="noreferrer">Life Choices</a> can help, confidentially.</p>
+    </section>
+  </div>
+  <p class="foot-sig"><span>Grace Beyond</span> <span class="label">Sandpoint &middot; North Idaho</span></p>
+  <aside class="preview" aria-label="Preview notice">Design preview for Life Choices (one-g). &ldquo;Grace Beyond&rdquo; is a working name. Nothing on these pages is sent or stored.</aside>
+</footer>
+<div class="veil" id="veil" aria-hidden="true"></div>
+</body>
+</html>
