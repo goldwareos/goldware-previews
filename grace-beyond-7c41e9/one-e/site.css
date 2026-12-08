@@ -127,3 +127,33 @@
 @media(min-width:761px){.paper-stage{mask-image:none;overflow:visible}.paper-photo{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(0deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}}
 @media(max-width:760px){.paper-stage{mask-image:none}.paper-photo,.object.open .paper-photo{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(0deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}}
 @media(max-width:760px){.object:not(.open) .paper-stage{overflow:visible;width:60%}.object:not(.open) .paper-photo{width:auto;height:205px;aspect-ratio:1;left:-4%;top:-15px;object-fit:contain}}
+/* Round 3 fixes. The words arrive with the paper, not before it. */
+@keyframes gb-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.object.open .letter{animation:gb-rise .7s .55s cubic-bezier(.2,.7,.2,1) both}
+.paper-stage[data-open-paper]{pointer-events:auto;cursor:pointer}
+.object.open .paper-stage{cursor:default}
+.paper-photo,.object.open .paper-photo{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent)!important;mask-composite:intersect;-webkit-mask-composite:source-in}
+[tabindex="-1"]:focus{outline:none}
+.letter-controls a:focus:not(:focus-visible){outline:none}
+/* Reach-out: the form is written on the opened lemon interior, orange inner edge, paper fibre shadow. */
+.request-form{background:var(--lemon);border-left:6px solid var(--orange);box-shadow:inset 18px 0 28px -20px #9e3d0d55,14px 18px 0 #49326b1f;position:relative}
+.request-form:after{content:'';position:absolute;right:0;top:0;width:54px;height:54px;background:linear-gradient(225deg,var(--lav) 0 50%,#e8d79a 50% 100%);box-shadow:-3px 3px 6px #49326b33;pointer-events:none}
+.request-form .chosen-words{background:#fbf6dc;border:1px solid #da622033}
+.form-result{padding:10px 0 6px}
+.form-result .eyebrow{display:block;margin-bottom:18px}
+.form-result h2,.form-result h3{font-size:46px;line-height:1;margin-bottom:20px}
+.form-result p{max-width:46ch;line-height:1.7}
+.field-error{color:#8a2f08;font-size:13px;font-weight:700;margin:-12px 0 18px}
+@media(max-width:760px){
+.preview{font-size:10px;padding:5px 6%}
+.safety{padding:3px 6%}
+.object:not(.open){display:block;height:auto;min-height:0;margin:6px 0 8px}
+.object:not(.open) .paper-stage{position:relative;inset:auto;width:88vw;height:74vw;margin:10px auto 0;overflow:visible}
+.object:not(.open) .paper-photo{position:absolute;width:88vw;height:88vw;left:0;top:-6vw;object-fit:contain}
+.object:not(.open) .fold-trigger{display:flex;justify-content:space-between;align-items:center;margin:4px 0 0;min-height:50px;padding:10px 0}
+.object:not(.open) .fold-trigger span{display:inline;margin:0}
+.form-result h2,.form-result h3{font-size:38px}
+.request-form:after{width:40px;height:40px}
+}
+.form-result #try-again{margin-top:30px}
+.request-form{box-shadow:inset 18px 0 28px -20px #9e3d0d55,0 22px 40px -18px #251c3440}
