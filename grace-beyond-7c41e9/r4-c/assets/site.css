@@ -510,3 +510,16 @@ legend{padding:0;font:700 1.02rem/1.25 var(--display);color:var(--ink);margin-bo
 @media (max-width:380px){
   .brand-s{display:none}
 }
+/* Unsplash photos: per-photo focus so no face or hand is cut at any frame shape */
+img[src*="/hero-sofa-"]{object-position:40% 10%}
+img[src*="/all-friends-"]{object-position:55% 40%}
+img[src*="/her-doorway-"]{object-position:95% 30%}
+img[src*="/him-portrait-"]{object-position:54% 40%}
+img[src*="/love-table-"]{object-position:32% 35%}
+img[src*="/look-mug-"]{object-position:88% 50%}
+img[src*="/one-cafe-"]{object-position:64% 40%}
+img[src*="/group-room-"]{object-position:50% 35%}
+img[src*="/men-lake-"]{object-position:30% 70%}
+img[src*="/faith-bible-"]{object-position:40% 60%}
+img[src*="/close-dawn-"]{object-position:23% 50%}
+img[src*="/ro-cup-"]{object-position:56% 50%}
