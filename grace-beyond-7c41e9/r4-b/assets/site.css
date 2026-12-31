@@ -1359,3 +1359,10 @@ details { scroll-margin-top: calc(var(--hdr) + 20px); }
 .btn { font-size: .95rem; letter-spacing: 0; }
 .folio, .ph-k, .lp-seg legend, .sheet label, .rn-label { letter-spacing: .14em; }
 .brand small { font-size: .64rem; letter-spacing: .12em; }
+/* final jury pass */
+.gr-copy { grid-column: 1 / span 6; }
+.gr-photo { grid-column: 7 / -1; }
+.gr-photo img { object-position: 50% 60%; }
+.mn-hero .big { max-width: 8.6ch; font-size: clamp(3.6rem, 8.6vw, 9rem); }
+.ab-hero .h1-sw { margin: 18px 0 6px; }
+@media (max-width: 860px) { .gr-copy, .gr-photo { grid-column: 1 / -1; } }
