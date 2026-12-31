@@ -170,11 +170,12 @@ figure { margin: 0; }
 .toc a:hover .go { transform: translateY(3px); opacity: 1; }
 
 /* Chapter I: who */
-.who { background: var(--paper); padding: 0 0 clamp(90px, 11vw, 160px); }
+.who { background: var(--lav); padding: clamp(90px, 11vw, 150px) 0 clamp(90px, 11vw, 160px); }
+.who .ledger li, .who .ledger li:last-child { border-color: rgba(30, 20, 48, .22); }
 .who .head { grid-column: 1 / span 6; padding-top: 8px; }
 .who .head .h2 { margin: 26px 0 28px; }
 .who .head .lede { max-width: 30ch; color: var(--ink); }
-.who figure { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: start; margin-top: -40px; }
+.who figure { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: start; margin-top: 0; }
 .who figure .ph { aspect-ratio: 1 / 1; }
 .who figure img { object-position: 56% 50%; }
 .ledger { grid-column: 1 / span 6; margin: 48px 0 0; padding: 0; list-style: none; }
