@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 38V20C6 11.2 12.3 4 20 4s14 7.2 14 16v18z' fill='%2349326B'/%3E%3Ccircle cx='20' cy='27' r='6.5' fill='%23DA6220'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=ea768ec5">
+<link rel="stylesheet" href="assets/site.css?v=a64f808c">
 <script src="assets/site.js?v=f97c4843" defer></script>
 </head>
 <body class="pg-schedule">
@@ -116,9 +116,9 @@
     <div class="lock-copy">
       <p class="kicker kicker-d"><span class="dot" aria-hidden="true"></span>Your phone</p>
       <h2 id="lock-h">See what would show on your <span class="nw">lock screen.</span></h2>
-      <p>It follows your choices on the form. Tick “keep our first message plain” to keep the ministry name off it.</p>
+      <p>It follows your choices on the form. Our calls and texts always show “Sandpoint, ID”, never our name. Tick “keep our first message plain” and the words of our first text or email leave the name out too.</p>
       <fieldset class="lk-t">
-        <legend>Ministry name on the lock screen</legend>
+        <legend>Ministry name in our first message</legend>
         <div class="lk-seg"><label><input type="radio" name="lk" id="lk-show" checked><span>Shown</span></label><label><input type="radio" name="lk" id="lk-hide"><span>Hidden</span></label></div>
       </fieldset>
       <p class="lk-fine">This only changes the picture here. It isn’t sent.</p>
@@ -133,24 +133,25 @@
           <div class="note n-text">
             <span class="n-app n-app-msg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H9l-5 4z"/></svg></span>
             <div class="n-b"><p class="n-top"><b>Messages</b><span>now</span></p>
-              <p class="n-from"><span class="min">Hope and Healing</span><span class="pl">Text message</span></p>
+              <p class="n-from">Sandpoint, ID</p>
               <p class="n-msg">Hi <span data-name>there</span>, this is <span class="min">Hope and Healing</span><span class="pl">a friend from Sandpoint</span> returning your message. Is now a good time?</p></div>
           </div>
           <div class="note n-call">
             <span class="n-app n-app-call"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6A2.1 2.1 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6a2.1 2.1 0 0 1 2.6-2.1z"/></svg></span>
             <div class="n-b"><p class="n-top"><b>Phone</b><span>now</span></p>
-              <p class="n-from">Missed call<span class="min"> · Hope and Healing</span></p>
-              <p class="n-msg"><span class="vm-yes">Voicemail · “Hi <span data-name>there</span>, this is <span class="min">Hope and Healing</span><span class="pl">a friend from Sandpoint</span> returning your message.”</span><span class="vm-no">No voicemail left.</span></p></div>
+              <p class="n-from">Missed call · Sandpoint, ID</p>
+              <p class="n-msg"><span class="vm-yes">Voicemail · “Hi <span data-name>there</span>, this is a friend from Sandpoint returning your message.”</span><span class="vm-no">No voicemail left.</span></p></div>
           </div>
           <div class="note n-mail">
             <span class="n-app n-app-mail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6h17v12h-17z"/><path d="M4 6.5l8 6 8-6"/></svg></span>
             <div class="n-b"><p class="n-top"><b>Mail</b><span>now</span></p>
-              <p class="n-from"><span class="min">Hope and Healing</span><span class="pl">A friend from Sandpoint</span></p>
+              <p class="n-from">Sandpoint, ID</p>
               <p class="n-msg"><span class="min">Hope and Healing: </span>Following up on your message, <span data-name>there</span></p></div>
           </div>
           <p class="ph-cap"><span class="c-text">Your lock screen would show a text, with the first words of our message.</span><span class="c-call">Your lock screen would show a missed call from our number.</span><span class="c-mail">Your lock screen would show an email, with its subject line.</span></p>
         </div>
       </div>
+      <p class="ph-note">Some phones show only our number.</p>
     </div>
   </div>
 </section>

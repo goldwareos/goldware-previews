@@ -1483,3 +1483,5 @@ html.quiet .fq-list2 .qa::details-content{transition:none!important}
 .line-dv .line-big b,.line-h3 .line-big b{font-size:clamp(28px,2.3vw,36px)}
 @media (max-width:1180px){.line-dv .line-big b,.line-h3 .line-big b{font-size:clamp(30px,4.2vw,40px)}}
 @media (min-width:1181px){.line-nums{gap:10px}.line-nums a{padding:16px 18px;min-width:0}.line-nums b{font-size:clamp(42px,3.4vw,56px)}}
+.phone-wrap{flex-direction:column}
+.ph-note{position:relative;z-index:1;margin:22px 0 0;font-size:15px;color:#E1DCEB;text-align:center}
