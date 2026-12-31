@@ -201,8 +201,7 @@ figure { margin: 0; }
 .ways li { padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid var(--rule-lt); counter-increment: w; }
 .ways li:last-child { border-bottom: 0; margin-bottom: 0; }
 .ways h3 { font: 380 clamp(1.5rem, 2.1vw, 1.9rem)/1.1 var(--serif); letter-spacing: -.015em; display: flex; gap: 14px; align-items: baseline; margin-bottom: 10px; }
-.ways h3::before { content: counter(w, lower-roman) "."; font: italic 300 1.05rem/1 var(--serif); color: var(--orange-lt); min-width: 1.6rem; }
-.ways p { color: var(--muted-lt); margin: 0 0 0 calc(1.6rem + 14px); }
+.ways p { color: var(--muted-lt); margin: 0; }
 .ways a { color: var(--paper); }
 .spread { margin-top: clamp(70px, 9vw, 130px); position: relative; }
 .spread .ph { aspect-ratio: 21 / 9; max-height: 760px; width: 100%; }
@@ -493,7 +492,8 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .considering p { margin-top: 12px; }
   .close .end { margin-top: 56px; }
   .close .hope { margin-top: 48px; }
-  .crisis .folio, .crisis p, .foot .about, .foot .links, .foot .exit { grid-column: 1 / -1; }
+  .crisis p.folio, .crisis p, .foot .about, .foot .links, .foot .exit { grid-column: 1 / -1; }
+  .r-band::before { display: none; }
   .crisis p { margin-top: 10px; }
   .r-grid { grid-template-columns: 1fr; grid-template-areas: "head" "form" "aside"; }
   .r-head h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); margin: 6px 0 10px; }
@@ -520,3 +520,11 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .send .btn { width: 100%; }
   .send .note { max-width: none; }
 }
+
+/* chapter openers with numeral beside the heading (III, VI) so no two openers share a silhouette in a row */
+.side-num { display: flex; align-items: flex-end; gap: clamp(18px, 2.4vw, 36px); }
+.side-num .num { font-size: clamp(5.5rem, 11vw, 10.5rem); line-height: .78; flex: 0 0 auto; }
+.side-num .h2 { margin: 0 !important; padding-bottom: .06em; }
+@media (max-width: 520px) { .side-num { flex-direction: column; align-items: flex-start; gap: 14px; } .side-num .num { font-size: 5rem; } }
+.qr .side-num { margin: 18px 0 34px; }
+.steps .side-num { margin-top: 8px; }
