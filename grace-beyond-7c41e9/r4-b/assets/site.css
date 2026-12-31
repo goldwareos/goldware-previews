@@ -1366,3 +1366,13 @@ details { scroll-margin-top: calc(var(--hdr) + 20px); }
 .mn-hero .big { max-width: 8.6ch; font-size: clamp(3.6rem, 8.6vw, 9rem); }
 .ab-hero .h1-sw { margin: 18px 0 6px; }
 @media (max-width: 860px) { .gr-copy, .gr-photo { grid-column: 1 / -1; } }
+
+/* ADDED 5: domestic-violence hotline, same weight as 988 */
+.nw { white-space: nowrap; }
+.or-danger .nums .dv { grid-column: 1 / -1; }
+.or-danger .nums .dv b { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .95; }
+.or-danger .nums .dv span { max-width: 46ch; }
+p.sc-book { margin-top: clamp(28px, 4vw, 48px); font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.45 var(--serif); font-style: italic; color: var(--plum); max-width: 40ch; }
+p.sc-book { border: 0; padding: 0; background: none; }
+.fq-part .a .at p { margin: 0; }
+.fq-part .a .at p + p { margin-top: .85em; }
