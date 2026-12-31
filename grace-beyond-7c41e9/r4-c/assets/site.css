@@ -512,7 +512,7 @@ legend{padding:0;font:700 1.02rem/1.25 var(--display);color:var(--ink);margin-bo
 }
 /* Unsplash photos: per-photo focus so no face or hand is cut at any frame shape */
 img[src*="/hero-sofa-"]{object-position:40% 10%}
-img[src*="/all-friends-"]{object-position:55% 40%}
+img[src*="/all-friends-"]{object-position:62% 40%}
 img[src*="/her-doorway-"]{object-position:95% 30%}
 img[src*="/him-portrait-"]{object-position:54% 40%}
 img[src*="/love-table-"]{object-position:32% 35%}
