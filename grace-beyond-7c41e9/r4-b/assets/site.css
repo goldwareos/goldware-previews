@@ -196,7 +196,7 @@ figure { margin: 0; }
 .support .feature { align-items: start; }
 .support .feature figure { grid-column: 1 / span 7; }
 .support .feature figure .ph { aspect-ratio: 5 / 4; }
-.support .feature figure img { object-position: 34% 50%; }
+.support .feature figure img { object-position: 60% 50%; }
 .ways { grid-column: 9 / -1; list-style: none; margin: 0; padding: 0; counter-reset: w; }
 .ways li { padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid var(--rule-lt); counter-increment: w; }
 .ways li:last-child { border-bottom: 0; margin-bottom: 0; }
@@ -205,7 +205,7 @@ figure { margin: 0; }
 .ways a { color: var(--paper); }
 .spread { margin-top: clamp(70px, 9vw, 130px); position: relative; }
 .spread .ph { aspect-ratio: 21 / 9; max-height: 760px; width: 100%; }
-.spread img { object-position: 60% 30%; }
+.spread img { object-position: 50% 8%; }
 .spread figcaption { background: var(--deep); }
 .spread figcaption .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-top: 22px; padding-bottom: clamp(70px, 8vw, 110px); }
 .spread figcaption p { grid-column: 1 / span 5; margin: 0; font: italic 380 1.3rem/1.4 var(--serif); color: var(--paper); }
@@ -214,11 +214,11 @@ figure { margin: 0; }
 /* Men interlude */
 .men { position: relative; background: var(--night); color: var(--paper); overflow: clip; }
 .men .ph { position: absolute; inset: 0; background: var(--night); }
-.men .ph img { object-position: 60% 82%; }
+.men .ph img { object-position: 50% 24%; }
 .men .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(33,22,47,.95) 0%, rgba(33,22,47,.88) 40%, rgba(33,22,47,.45) 62%, rgba(33,22,47,0) 80%); }
-.men .wrap { position: relative; min-height: min(86vh, 820px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-content: center; }
-.men .copy { grid-column: 1 / span 5; padding: 90px 0; }
+  background: linear-gradient(270deg, rgba(33,22,47,.95) 0%, rgba(33,22,47,.88) 38%, rgba(33,22,47,.4) 52%, rgba(33,22,47,0) 64%); }
+.men .wrap { position: relative; min-height: min(100vh, 62vw, 1000px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-content: center; }
+.men .copy { grid-column: 8 / span 5; padding: 90px 0; }
 .men .folio { color: var(--muted-lt); }
 .men .h2 { margin: 22px 0 26px; font-size: clamp(3rem, 6vw, 5.6rem); }
 .men .h2 em { color: var(--lemon); }
@@ -410,7 +410,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
 .r-aside .preg a { color: var(--plum); font-weight: 600; }
 .r-band { position: relative; }
 .r-band .ph { aspect-ratio: 21 / 8; max-height: 620px; width: 100%; }
-.r-band img { object-position: 50% 42%; }
+.r-band img { object-position: 50% 35%; }
 .r-band::before { content: ""; position: absolute; inset: 0 0 auto; height: 28%; z-index: 1; background: linear-gradient(var(--paper), rgba(245, 239, 225, 0)); pointer-events: none; }
 .r-band .verse-sm { position: absolute; z-index: 2; left: var(--gut); bottom: 28px; margin: 0; max-width: 520px; background: rgba(33, 22, 47, .82); color: var(--paper); padding: 18px 22px; border-radius: 4px;
   font: italic 380 1.15rem/1.4 var(--serif); }
@@ -440,7 +440,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .who figure { grid-column: 8 / -1; margin-top: 0; }
   .ways { grid-column: 8 / -1; }
   .support .feature figure { grid-column: 1 / span 7; }
-  .men .copy { grid-column: 1 / span 7; }
+  .men .copy { grid-column: 7 / -1; }
   .qr .qs { grid-column: 1 / -1; }
   .qr .rs { grid-column: 1 / -1; margin-top: 30px; }
   .ledger li { grid-template-columns: 1fr; gap: 6px; }
@@ -480,7 +480,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .spread figcaption .cap { margin-top: 12px; }
   .men .ph { position: relative; aspect-ratio: 4 / 3; }
   .men .ph::after { background: linear-gradient(0deg, var(--night) 0%, rgba(33,22,47,.7) 22%, rgba(33,22,47,0) 52%); }
-  .men .ph img { object-position: 64% 80%; }
+  .men .ph img { object-position: 50% 40%; }
   .men .wrap { min-height: 0; }
   .men .copy { padding: 0 0 80px; margin-top: -40px; position: relative; }
   .stair li:nth-child(n) { margin-top: 40px; }
