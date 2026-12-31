@@ -462,6 +462,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .facts { margin-top: 26px; gap: 6px 20px; font-size: .84rem; }
   .cover-photo { margin: 0 calc(-1 * var(--gut)); }
   .cover-photo .ph { position: relative; aspect-ratio: 4 / 5; }
+  .cover-photo img { object-position: 95% 50%; }
   .contents { padding: 72px 0 64px; }
   .toc { margin-top: 40px; }
   .toc a { grid-template-columns: 3rem 1fr auto; }
