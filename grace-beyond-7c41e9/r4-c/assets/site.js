@@ -443,22 +443,22 @@
     var msg = 'Hi ' + nm + ', this is ' + who + ' returning your message. Is now a good time?';
     if (c === 'text') {
       ic.innerHTML = ICONS.text; app.textContent = 'Messages';
-      t.textContent = s ? 'Hope and Healing' : 'Text message';
+      t.textContent = 'Sandpoint, ID';
       x.textContent = msg;
       n2.hidden = true;
-      cap.textContent = 'Your lock screen would show a text' + (s ? ' with our name.' : ' with no ministry name.');
+      cap.textContent = 'A text from a Sandpoint number' + (s ? '. The message says who we are.' : ', with no ministry name in it.');
     } else if (c === 'call') {
       ic.innerHTML = ICONS.call; app.textContent = 'Phone';
       t.textContent = 'Missed call';
-      x.textContent = s ? 'Hope and Healing' : 'Sandpoint, ID';
+      x.textContent = 'Sandpoint, ID';
       n2.hidden = novm.checked;
-      cap.textContent = 'Your lock screen would show a missed call' + (novm.checked ? ', and no voicemail.' : ', and a voicemail.');
+      cap.textContent = 'A missed call from Sandpoint, ID' + (novm.checked ? ', and no voicemail.' : ', and a voicemail.');
     } else {
       ic.innerHTML = MAIL; app.textContent = 'Mail';
-      t.textContent = s ? 'Hope and Healing' : 'A friend from Sandpoint';
+      t.textContent = 'Sandpoint, ID';
       x.textContent = msg;
       n2.hidden = true;
-      cap.textContent = 'Your lock screen would show an email preview' + (s ? ' with our name.' : ' with no ministry name.');
+      cap.textContent = 'An email preview' + (s ? '. The message says who we are.' : ', with no ministry name in it.');
     }
   }
   function clock() {
