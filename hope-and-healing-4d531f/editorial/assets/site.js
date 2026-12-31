@@ -214,7 +214,7 @@
       if (n.length > 14) n = n.slice(0, 14) + '…';
       $$('[data-name]').forEach(function (s) { s.textContent = n; });
     }
-    function syncLock() { if (plain.checked) lkH.checked = true; else lkS.checked = true; }
+    function syncLock() { /* ADDED 6: the plain box only changes the message body (CSS :has(#plain:checked)); previews are their own choice */ }
     function wipe() {
       form.reset();
       ['e-first', 'e-phone', 'e-email', 'e-ok'].forEach(function (id) { var el = document.getElementById(id); el.hidden = true; el.textContent = ''; });

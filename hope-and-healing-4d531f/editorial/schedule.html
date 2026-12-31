@@ -13,8 +13,8 @@
 <link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/SourceSans3-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=f5a052be">
-<script src="assets/site.js?v=0870c339" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=67d4c6ee">
+<script src="assets/site.js?v=828863f8" defer></script>
 </head>
 <body class="r-page pg-sc">
 <a class="skip" href="#main">Skip to content</a>
@@ -117,8 +117,9 @@
       <div class="lp-copy">
         <p class="folio">Your phone</p>
         <h2 id="lock-h">See what would show on your <em>lock screen.</em></h2>
-        <p>It follows your choices on the form. Tick “keep our first message plain” to keep the ministry name off it.</p>
+        <p>It follows your choices on the form. The caller or sender always shows as “Sandpoint, ID”, never our name. Tick “keep our first message plain” to keep the ministry name out of the message itself.</p>
       </div>
+      <div class="lp-phone">
       <div class="phone" aria-hidden="true">
         <div class="screen">
           <div class="island"></div>
@@ -126,31 +127,33 @@
           <p class="l-time" data-time>7:08</p>
           <div class="nt n-text">
             <div class="n-top"><span class="app app-msg"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3.2A1.5 1.5 0 0 1 3 12.5z"/></svg></span><b>Messages</b><span class="ago">now</span></div>
-            <p class="n-from"><span class="who-shown">Hope and Healing</span><span class="who-hidden">Text message</span></p>
-            <p class="n-body">Hi <span data-name>there</span>, this is <span class="who-shown">Hope and Healing</span><span class="who-hidden">a friend from Sandpoint</span> returning your message. Is now a good time?</p>
+            <p class="n-from">Sandpoint, ID</p>
+            <p class="n-body"><span class="pv-on">Hi <span data-name>there</span>, this is <span class="msg-named">Hope and Healing</span><span class="msg-plain">a friend from Sandpoint</span> returning your message. Is now a good time?</span><span class="pv-off">Notification</span></p>
           </div>
           <div class="nt n-call">
             <div class="n-top"><span class="app app-call"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 3h-2A1.5 1.5 0 0 0 3 4.6C3.4 11 9 16.6 15.4 17A1.5 1.5 0 0 0 17 15.5v-2l-3.4-1.4-1.6 1.6c-2-.9-3.8-2.7-4.7-4.7l1.6-1.6z"/></svg></span><b>Phone</b><span class="ago">now</span></div>
-            <p class="n-from">Missed call · <span class="who-shown">Hope and Healing</span><span class="who-hidden">Sandpoint, ID</span></p>
+            <p class="n-from">Missed call · Sandpoint, ID</p>
           </div>
           <div class="nt n-vm">
             <div class="n-top"><span class="app app-call"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 3h-2A1.5 1.5 0 0 0 3 4.6C3.4 11 9 16.6 15.4 17A1.5 1.5 0 0 0 17 15.5v-2l-3.4-1.4-1.6 1.6c-2-.9-3.8-2.7-4.7-4.7l1.6-1.6z"/></svg></span><b>Voicemail</b><span class="ago">now</span></div>
-            <p class="n-from">New voicemail · <span class="who-shown">Hope and Healing</span><span class="who-hidden">Sandpoint, ID</span></p>
+            <p class="n-from">New voicemail · Sandpoint, ID</p>
           </div>
           <div class="nt n-mail">
             <div class="n-top"><span class="app app-mail"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg></span><b>Mail</b><span class="ago">now</span></div>
-            <p class="n-from"><span class="who-shown">Hope and Healing</span><span class="who-hidden">A friend from Sandpoint</span></p>
-            <p class="n-body">Hi <span data-name>there</span>, returning your message</p>
+            <p class="n-from">Sandpoint, ID</p>
+            <p class="n-body"><span class="pv-on">Hi <span data-name>there</span>, this is <span class="msg-named">Hope and Healing</span><span class="msg-plain">a friend from Sandpoint</span> returning your message</span><span class="pv-off">Notification</span></p>
           </div>
           <div class="l-foot"><i></i></div>
         </div>
       </div>
+        <p class="lp-small">Some phones show only our number.</p>
+      </div>
       <div class="lp-ctl">
         <p class="lp-cap" aria-live="polite"><span class="c-text">Your lock screen would show a text, with the first words of our message.</span><span class="c-call">Your lock screen would show a missed call.</span><span class="c-vm"> No voicemail is left.</span><span class="c-vm2"> A voicemail may be left.</span><span class="c-mail">Your lock screen would show an email, with its sender and subject.</span></p>
         <fieldset class="lp-seg">
-          <legend>Ministry name on the preview</legend>
-          <label><input type="radio" name="lk" id="lk-shown" value="shown"> Shown</label>
-          <label><input type="radio" name="lk" id="lk-hidden" value="hidden" checked> Hidden</label>
+          <legend>Message previews on your phone</legend>
+          <label><input type="radio" name="lk" id="lk-shown" value="shown" checked> Shown</label>
+          <label><input type="radio" name="lk" id="lk-hidden" value="hidden"> Hidden</label>
         </fieldset>
         <p class="lp-note">This only changes the picture here. It isn’t sent.</p>
       </div>
