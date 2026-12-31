@@ -1452,3 +1452,30 @@ html.quiet .fq-list2 .qa::details-content{transition:none!important}
 .is-filtering .fcards{grid-template-columns:minmax(0,1fr)}
 .is-filtering .fcard{max-width:760px}
 @media (max-width:720px){.fq-ch-h{grid-template-columns:1fr;gap:8px}.fq-ch-h h2{font-size:32px}}
+
+/* ---------- ADDED 5: domestic violence line, finished phone mock, calm time line ---------- */
+@media (min-width:1181px){.ftr-lines{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1180px) and (min-width:981px){.ftr-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px) and (min-width:721px){.ftr-lines p{display:grid;grid-template-columns:15ch 1fr;align-items:center}.ftr-num-s{font-size:24px}}
+.lines-in{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1180px){.lines-in{grid-template-columns:repeat(2,minmax(0,1fr))}.line-h3{grid-column:1/-1}}
+@media (max-width:720px){.lines-in{grid-template-columns:1fr}}
+.line-dv{background:var(--lav);color:var(--ink)}
+.line-dv h2{color:var(--plum)}
+.line-dv p{color:#3B2C52}
+.line-dv .line-big span{color:var(--plum)}
+.line-dv .line-big b{color:var(--plum);font-size:clamp(32px,3.2vw,46px)}
+.line-dv .line-big:hover b{color:var(--ink)}
+.line-h3 .line-big b{font-size:clamp(32px,3.2vw,46px)}
+.pl{display:none}
+.p-sched:has(#plain:checked) .pl,.p-sched:has(#lk-hide:checked) .pl{display:inline}
+.pick{padding:clamp(56px,6vw,90px) 0 clamp(90px,9vw,130px)}
+.pick-line{display:flex;align-items:center;gap:18px;max-width:860px;margin:0;background:var(--paper);border-radius:999px;padding:18px 30px 18px 18px;font-size:clamp(17.5px,1.4vw,21px);color:#3B2C52;box-shadow:0 24px 50px -40px rgba(37,24,56,.5)}
+.pick-line b{font-family:var(--sub);color:var(--plum)}
+.pick-i{display:grid;place-items:center;flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--lemon);color:#A9471A}
+@media (max-width:720px){.pick-line{border-radius:24px;align-items:flex-start;padding:18px}}
+.qa-safe{margin-top:14px!important;padding:12px 16px!important;border-radius:14px;background:rgba(255,255,255,.7);font-size:17px!important;color:var(--ink)!important}
+.qa-safe a,.row-safe a,.set-988 a,.night-l a,.sc-fine a,.menu-crisis a{font-weight:800}
+.qa-safe a,.row-safe a{color:var(--plum)}
+.row-safe dt{color:#A9471A}
+.set-988{line-height:1.65}

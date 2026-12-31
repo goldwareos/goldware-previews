@@ -211,7 +211,7 @@
         if (links[s.id]) links[s.id].parentElement.classList.toggle('is-none', n === 0);
       });
       empty.hidden = !q || total > 0;
-      count.textContent = q ? (total === 0 ? 'No questions match.' : (total === 1 ? '1 question matches.' : total + ' of 27 questions match.')) : hint;
+      count.textContent = q ? (total === 0 ? 'No questions match.' : (total === 1 ? '1 question matches.' : total + ' of ' + (empty.getAttribute('data-total') || items.length) + ' questions match.')) : hint;
     }
     fqs.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 90); });
     fqs.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fqs.value) { e.stopPropagation(); fqs.value = ''; run(); } });
