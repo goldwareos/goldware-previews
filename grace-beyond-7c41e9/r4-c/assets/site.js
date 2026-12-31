@@ -92,6 +92,13 @@
       if (a.getAttribute('data-choose') === p) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    // keep the selected tab visible in the phone's scrolling "Showing" row
+    var segA = document.querySelector('.seg a[aria-current="true"]');
+    if (segA) {
+      var row = segA.parentNode, l = segA.offsetLeft, r = l + segA.offsetWidth;
+      if (l < row.scrollLeft + 16) row.scrollLeft = Math.max(0, l - 24);
+      else if (r > row.scrollLeft + row.clientWidth - 16) row.scrollLeft = r - row.clientWidth + 24;
+    }
     // tailored copy
     document.querySelectorAll('[data-vary]').forEach(function (el) {
       var v = el.getAttribute('data-v-' + p);
@@ -150,9 +157,9 @@
   if (!form) return;
   form.noValidate = true;
   var CH = {
-    call:  { label: 'Your phone number', type: 'tel', im: 'tel', ac: 'tel', ph: '(208) 555-0123', hint: 'We\u2019ll call from a local number.' },
-    text:  { label: 'Your mobile number', type: 'tel', im: 'tel', ac: 'tel', ph: '(208) 555-0123', hint: 'We\u2019ll text you first to find a good time.' },
-    email: { label: 'Your email address', type: 'email', im: 'email', ac: 'email', ph: 'name@example.com', hint: 'We\u2019ll write from a plain address.' }
+    call:  { label: 'Your phone number', type: 'tel', im: 'tel', ac: 'tel', ph: '(208) 555-0123', hint: 'Please include the area code.' },
+    text:  { label: 'Your mobile number', type: 'tel', im: 'tel', ac: 'tel', ph: '(208) 555-0123', hint: 'A mobile number that can receive texts.' },
+    email: { label: 'Your email address', type: 'email', im: 'email', ac: 'email', ph: 'name@example.com', hint: 'An address you check privately.' }
   };
   var dest = form.querySelector('#dest');
   var destLab = form.querySelector('label[for="dest"]');
