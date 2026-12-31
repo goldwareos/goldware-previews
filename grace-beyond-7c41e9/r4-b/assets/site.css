@@ -216,7 +216,7 @@ figure { margin: 0; }
 .men .ph { position: absolute; inset: 0; background: var(--night); }
 .men .ph img { object-position: 60% 82%; }
 .men .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(33,22,47,.94) 0%, rgba(33,22,47,.82) 34%, rgba(33,22,47,.25) 62%, rgba(33,22,47,0) 78%); }
+  background: linear-gradient(90deg, rgba(33,22,47,.95) 0%, rgba(33,22,47,.88) 40%, rgba(33,22,47,.45) 62%, rgba(33,22,47,0) 80%); }
 .men .wrap { position: relative; min-height: min(86vh, 820px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-content: center; }
 .men .copy { grid-column: 1 / span 5; padding: 90px 0; }
 .men .folio { color: var(--muted-lt); }
@@ -478,7 +478,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .men .copy { grid-column: 1 / -1; }
   .spread figcaption .cap { margin-top: 12px; }
   .men .ph { position: relative; aspect-ratio: 4 / 3; }
-  .men .ph::after { background: linear-gradient(0deg, var(--night) 0%, rgba(33,22,47,0) 40%); }
+  .men .ph::after { background: linear-gradient(0deg, var(--night) 0%, rgba(33,22,47,.7) 22%, rgba(33,22,47,0) 52%); }
   .men .ph img { object-position: 64% 80%; }
   .men .wrap { min-height: 0; }
   .men .copy { padding: 0 0 80px; margin-top: -40px; position: relative; }
