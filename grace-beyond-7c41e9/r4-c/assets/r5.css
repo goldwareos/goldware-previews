@@ -898,3 +898,16 @@ h1,h2,h3,.h1i,.h1-5,.sc-h,.qh-h,.ab-h,.spread-h,.sid-h,.three li,.lk-1,.pull p,.
 .leave{font-size:.88rem}
 @media (max-width:1399px){.nav5{display:none!important}.mnav{display:block!important}}
 @media (max-width:420px){.kick{font-size:.72rem;letter-spacing:0}}
+
+.nw-dv{background:#fff;color:var(--ink);box-shadow:var(--sh-2)}
+.nw-dv .nw-k{color:var(--plum)}
+.nw-dv h2{color:var(--plum)}
+.nw-dv p{color:var(--ink-2)}
+.nw-dv .nw-n a{color:var(--plum);font-size:clamp(1.9rem,1.3rem + 1.8vw,2.8rem)}
+@media (min-width:1025px){.now5-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qside-s .tel{color:#fff;font-weight:700}
+.sid-988 a{white-space:nowrap}
+.nw-n a{white-space:nowrap}
+.nw-dv .nw-n a,.nw-h3 .nw-n a{font-size:clamp(1.6rem,1.1rem + 1.3vw,2.35rem)}
+.crisis5 .num.sm,.tel{white-space:nowrap}
+.qa-a p+p{grid-column:2;margin-top:-6px}

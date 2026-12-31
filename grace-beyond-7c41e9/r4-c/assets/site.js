@@ -439,24 +439,26 @@
       phone.classList.remove('wake'); void phone.offsetWidth; phone.classList.add('wake');
     }
     phone._k = key;
+    var who = s ? 'Hope and Healing' : 'a friend from Sandpoint';
+    var msg = 'Hi ' + nm + ', this is ' + who + ' returning your message. Is now a good time?';
     if (c === 'text') {
       ic.innerHTML = ICONS.text; app.textContent = 'Messages';
-      t.textContent = '(208) \u00b7\u00b7\u00b7 \u00b7\u00b7\u00b7\u00b7';
-      x.textContent = (s ? 'Hope and Healing: ' : '') + 'Hi ' + nm + ', [first words of our message]';
+      t.textContent = s ? 'Hope and Healing' : 'Text message';
+      x.textContent = msg;
       n2.hidden = true;
-      cap.textContent = 'Your lock screen would show a text, with the first words of our message' + (s ? ', including our name.' : ', with no ministry name.');
+      cap.textContent = 'Your lock screen would show a text' + (s ? ' with our name.' : ' with no ministry name.');
     } else if (c === 'call') {
       ic.innerHTML = ICONS.call; app.textContent = 'Phone';
       t.textContent = 'Missed call';
-      x.textContent = s ? 'Hope and Healing \u00b7 (208) \u00b7\u00b7\u00b7 \u00b7\u00b7\u00b7\u00b7' : '(208) \u00b7\u00b7\u00b7 \u00b7\u00b7\u00b7\u00b7';
+      x.textContent = s ? 'Hope and Healing' : 'Sandpoint, ID';
       n2.hidden = novm.checked;
       cap.textContent = 'Your lock screen would show a missed call' + (novm.checked ? ', and no voicemail.' : ', and a voicemail.');
     } else {
       ic.innerHTML = MAIL; app.textContent = 'Mail';
-      t.textContent = s ? 'Hope and Healing' : '[plain sender name]';
-      x.textContent = s ? 'Your request \u00b7 Hi ' + nm + ', [first words]' : 'Hi ' + nm + ', [first words of our message]';
+      t.textContent = s ? 'Hope and Healing' : 'A friend from Sandpoint';
+      x.textContent = msg;
       n2.hidden = true;
-      cap.textContent = 'Your lock screen would show an email preview' + (s ? ', including our name.' : ', with no ministry name.');
+      cap.textContent = 'Your lock screen would show an email preview' + (s ? ' with our name.' : ' with no ministry name.');
     }
   }
   function clock() {
