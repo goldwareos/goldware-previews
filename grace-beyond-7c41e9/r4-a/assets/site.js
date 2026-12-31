@@ -151,6 +151,75 @@
     upd();
   }
 
+  /* ---------- FAQ: chapter navigator + live search (nothing stored or sent) ---------- */
+  var fqs = $('fq-s');
+  if (document.querySelector('.fq-grid')) (function () {
+    var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+    var links = {};
+    each('[data-nav]', function (a) { links[a.getAttribute('data-nav')] = a; });
+    var navScroller = document.querySelector('.fq-nav nav');
+    function setCur(id) {
+      for (var k in links) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); }
+      var a = links[id];
+      if (a && navScroller && navScroller.scrollWidth > navScroller.clientWidth + 4) {
+        var x = a.offsetLeft - 16;
+        try { navScroller.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { navScroller.scrollLeft = x; }
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      var vis = {};
+      var sio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { vis[en.target.id] = en.isIntersecting; });
+        for (var i = 0; i < secs.length; i++) if (vis[secs[i].id] && !secs[i].hidden) { setCur(secs[i].id); return; }
+      }, { rootMargin: '-25% 0px -55% 0px' });
+      secs.forEach(function (s) { sio.observe(s); });
+    }
+    setCur(secs[0].id);
+    // links that point at a question open it
+    function openTarget(id) {
+      var t = document.getElementById(id);
+      if (!t) return;
+      if (t.tagName === 'DETAILS') { t.open = true; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+    }
+    each('[data-open]', function (a) { a.addEventListener('click', function () { openTarget(a.getAttribute('href').slice(1)); }); });
+    if (location.hash) openTarget(location.hash.slice(1));
+    if (!fqs) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll('.fq-item'));
+    var count = $('fq-count'), clr = $('fq-clear'), empty = $('fq-empty'), grid = document.querySelector('.fq-grid');
+    var hint = count.textContent;
+    function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"'); }
+    var texts = items.map(function (it) { return norm(it.textContent); });
+    var timer;
+    function run() {
+      var q = norm(fqs.value).trim(), terms = q ? q.split(/\s+/) : [], total = 0;
+      clr.hidden = !q;
+      grid.classList.toggle('is-filtering', !!q);
+      items.forEach(function (it, i) {
+        var ok = terms.every(function (t) { return (' ' + texts[i]).indexOf(' ' + t) > -1 || new RegExp('[^a-z0-9]' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(' ' + texts[i]); });
+        it.hidden = !ok;
+      });
+      secs.forEach(function (s) {
+        var n = 0;
+        each('#' + s.id + ' .fq-item', function (it) { if (!it.hidden) n += +(it.getAttribute('data-n') || 1); });
+        s.hidden = n === 0;
+        total += n;
+        each('[data-count="' + s.id + '"]', function (c) {
+          var all = 0; each('#' + s.id + ' .fq-item', function (it) { all += +(it.getAttribute('data-n') || 1); });
+          var v = q ? n : all;
+          c.textContent = c.classList.contains('fq-ch-c') ? v + (v === 1 ? ' question' : ' questions') : v;
+        });
+        if (links[s.id]) links[s.id].parentElement.classList.toggle('is-none', n === 0);
+      });
+      empty.hidden = !q || total > 0;
+      count.textContent = q ? (total === 0 ? 'No questions match.' : (total === 1 ? '1 question matches.' : total + ' of 27 questions match.')) : hint;
+    }
+    fqs.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 90); });
+    fqs.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fqs.value) { e.stopPropagation(); fqs.value = ''; run(); } });
+    clr.addEventListener('click', function () { fqs.value = ''; run(); fqs.focus(); });
+    window.addEventListener('pagehide', function () { fqs.value = ''; });
+    window.addEventListener('pageshow', function () { if (fqs.value) { fqs.value = ''; run(); } });
+  })();
+
   /* ---------- Schedule form (never sends) ---------- */
   var form = $('reach');
   if (form) (function () {
