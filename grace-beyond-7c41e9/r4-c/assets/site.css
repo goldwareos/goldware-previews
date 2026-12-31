@@ -1,5 +1,4 @@
-/* Grace Beyond r4 · direction C "Guided" */
-@font-face{font-family:"Figtree";src:url(fonts/Figtree-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+/* Hope and Healing, a program of the 7B Care Clinic · design C "Guided" · base system (r5.css extends it) */
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 
@@ -18,7 +17,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --wrap:1240px; --gut:clamp(20px,4vw,48px);
   --hdr:72px;
-  --display:"Figtree",ui-sans-serif,system-ui,sans-serif;
+  --display:"Nunito",ui-rounded,ui-sans-serif,system-ui,sans-serif;
   --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -376,8 +375,8 @@ p,li{text-wrap:pretty}
 .inp{width:100%;min-height:54px;border-radius:14px;border:2px solid #CFC6DC;background:#fff;padding:0 16px;font:500 1.1rem/1 var(--body);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .inp:hover{border-color:#A99BBE}
 .inp:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 4px rgba(73,50,107,.18)}
-.inp[aria-invalid="true"]{border-color:#B3261E}
-.err{display:block;color:#A3201A;font:600 .95rem/1.3 var(--body);margin-top:8px}
+.inp[aria-invalid="true"]{border-color:#A9471A}
+.err{display:block;color:#A9471A;font:600 .95rem/1.3 var(--body);margin-top:8px}
 .err:empty{display:none}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;font:700 1.02rem/1.25 var(--display);color:var(--ink);margin-bottom:10px}
@@ -394,7 +393,7 @@ legend{padding:0;font:700 1.02rem/1.25 var(--display);color:var(--ink);margin-bo
 .chk input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .2s var(--ease)}
 .chk input:checked{background:var(--plum);border-color:var(--plum)}
 .chk input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
-.chk input[aria-invalid="true"]{border-color:#B3261E}
+.chk input[aria-invalid="true"]{border-color:#A9471A}
 .chk small{display:block;color:var(--muted);font-size:.93rem;margin-top:2px}
 .nostory{display:flex;gap:12px;align-items:flex-start;background:var(--lemon-2);border-radius:14px;padding:14px 16px;font-size:1rem;line-height:1.4;color:var(--ink)}
 .nostory svg{flex:0 0 auto;width:20px;height:20px;color:var(--orange);margin-top:1px}
@@ -523,3 +522,4 @@ img[src*="/men-rock-"]{object-position:52% 60%}
 img[src*="/faith-bible-"]{object-position:40% 60%}
 img[src*="/close-dawn-"]{object-position:23% 50%}
 img[src*="/ro-cup-"]{object-position:56% 50%}
+img[src*="/recent-window-"]{object-position:70% 40%}
