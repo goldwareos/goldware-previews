@@ -441,6 +441,7 @@ fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
   .ways { grid-column: 8 / -1; }
   .support .feature figure { grid-column: 1 / span 7; }
   .men .copy { grid-column: 7 / -1; }
+  .men .ph::after { background: linear-gradient(270deg, rgba(33,22,47,.95) 0%, rgba(33,22,47,.9) 50%, rgba(33,22,47,.45) 60%, rgba(33,22,47,0) 72%); }
   .qr .qs { grid-column: 1 / -1; }
   .qr .rs { grid-column: 1 / -1; margin-top: 30px; }
   .ledger li { grid-template-columns: 1fr; gap: 6px; }
